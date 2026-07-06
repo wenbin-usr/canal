@@ -46,7 +46,7 @@
 
 **六、运维与速查** — [§22](#22-canal-admin-与配置下发) · [§28](#28-instance-生成spring-与-manager-模式) · [§29](#29-本地-conf-热加载springinstanceconfigmonitor) · [§35](#35-manager-配置监听与-clientmq-补充) · [§72](#72-全链路故障排查清单) · [§76](#76-性能调优参数速查表) · [§78](#78-生产部署拓扑与端口规划) · [§98](#98-canalproperties-与-instanceproperties-配置释义) · [§103](#103-全链路架构速查一页纸) · 延伸：§23 §32–§34 §65 §66 §79 §92 §106–§108
 
-**已归并锚点（跳转用）** — [§110→§16.3](#163-entryeventsink-背压与空事务深度) · [§111→§35.5](#355-managerinstanceconfigmonitor-深度) · [§112→§31.4](#314-kafka-与-rocketmq-producer-对比) · [§113→§46.5](#465-eventtype-枚举速查) · [§114→§41.4](#414-serverrunningmonitor-抢主时序)
+**已归并锚点（跳转用）** — [§63→§18](#63-aviaterregexfilter-表级与列级过滤已归并) · [§110→§16.3](#163-entryeventsink-背压与空事务深度) · [§111→§35.5](#355-managerinstanceconfigmonitor-深度) · [§112→§31.4](#314-kafka-与-rocketmq-producer-对比) · [§113→§46.5](#465-eventtype-枚举速查) · [§114→§41.4](#414-serverrunningmonitor-抢主时序)
 
 <details>
 <summary>附录：§1–§114 完整编号索引（展开）</summary>
@@ -1114,7 +1114,7 @@ flowchart LR
 
 - 识别 `BEGIN` → `TRANSACTIONBEGIN`；`COMMIT` 在 ROW 模式常由 `XID` 表达。
 - DDL（CREATE/ALTER/DROP…）：`RowChange.isDdl=true`，`sql` 填原始语句；若 `canal.instance.filter.druid.ddl=true`，走 **DruidDdlParser**（§70）得到 `DdlResult`，调用 `tableMetaCache.apply` 更新 TSDB（§26）。
-- **表级过滤**：`AviaterRegexFilter` 对 `schema.table` 匹配，不匹配则返回 null（§18、§63）。
+- **表级过滤**：`AviaterRegexFilter` 对 `schema.table` 匹配，不匹配则返回 null（**§18.3、§18.7**）。
 - **XA**：解析 XA START/END 对应 `EventType.XACOMMIT` / `XAROLLBACK`。
 
 ### 8.3 parseRowsEvent 与 Header 构造
@@ -1154,10 +1154,12 @@ flowchart LR
 
 | 阶段 | 位置 | 对象 |
 |------|------|------|
-| Parser | `LogEventConvert` / `AbstractEventParser` | QUERY/DDL、部分 ROW 在 parse 前即丢弃 |
-| Sink | `EntryEventSink.doFilter` | 仅对 `ROWDATA` 再滤 `schema.table`（§16、§55） |
+| Parser（主路径） | `LogEventConvert` / `AbstractEventParser` | 表级 `AviaterRegexFilter`；不匹配则 **不产生 Entry**（§18.7） |
+| Sink（可选二层） | `EntryEventSink.doFilter` | 仅对 `ROWDATA` 再滤 `schema.table`；Spring **默认未注入** `filter`（§18.8） |
 
-表不在白名单：**不产生 Entry**，不占 Store；已在 TransactionBuffer 的 Entry 在 Sink 阶段仍可能被滤掉。
+生产环境表过滤在 **Parser** 完成；Sink 二层为扩展预留。已在 `TransactionBuffer` 的 Entry 在 Sink 阶段仍可能被滤掉（仅当显式配置 Sink filter 时）。
+
+**主读**：[§18](#18-过滤与表结构-tsdb)。
 
 ### 8.6 进入 TransactionBuffer 与位点
 
@@ -1356,7 +1358,7 @@ MQ 模式 Producer 失败时 `callback.rollback(batchId)`（§97）走后者，S
 2. **Instance = 独立管道**：每个 destination 一组 parser/store/meta，多租户隔离。
 3. **Embedded + Netty 分离**：核心逻辑可嵌入式测试，Netty 仅作协议适配。
 4. **Client-Server + Protobuf**：多语言客户端只需实现协议，不必理解 binlog。
-5. **过滤双阶段**：Parser 端表过滤 + 支持 Sink 端路由扩展（为多下游预留）。
+5. **过滤双阶段**：Parser 端表过滤（主路径，§18）+ Sink 端可选二层（默认未 wiring，为多下游预留）。
 6. **fork 连接模型**：dump、心跳、元数据、KILL 互不阻塞，避免长事务占用心跳连接。
 7. **配置驱动 Spring 组装**：`default-instance.xml` 可替换 Memory/ZK/File 等实现，运维友好。
 
@@ -1417,7 +1419,7 @@ MQ 模式 Producer 失败时 `callback.rollback(batchId)`（§97）走后者，S
 | RDB 落地 | `RdbAdapter`, `RdbSyncService`, `BatchExecutor` | `client-adapter/rdb/...` |
 | ES 落地 | `ESAdapter`, `ESSyncService` | `client-adapter/escore/...` |
 | 行转换 | `LogEventConvert` | `parse/.../dbsync/LogEventConvert.java` |
-| 表过滤 | `AviaterRegexFilter`, `RegexFunction` | `filter/.../aviater/` |
+| 表过滤 | `AviaterRegexFilter`, `RegexFunction` | `filter/.../aviater/` · **§18** |
 | 镜像库 | `RdbMirrorDbSyncService` | `client-adapter/rdb/...` |
 | 示例 | `example` 模块各 Test/Example | `example/src/main/java/...` |
 | 进程入口 | `CanalLauncher` | `deployer/.../CanalLauncher.java` |
@@ -1816,7 +1818,7 @@ Netty 层无业务状态，全部是 **Protobuf Packet → Embedded API** 的薄
         }
 ```
 
-`doFilter`：仅对 `ROWDATA` 调 `AviaterRegexFilter`，匹配 `schema.table`。
+`doFilter`：仅对 `ROWDATA` 调 `AviaterRegexFilter`，匹配 `schema.table`；**默认 `filter == null`**，见 §18.8。
 
 `doSink`：**自旋** `eventStore.tryPut`，满则 `applyWait`（Parser 线程阻塞 → 背压）：
 
@@ -1943,26 +1945,207 @@ Server 还提供 `listBatchIds(clientIdentity)`：返回当前未 ack 的 batchI
 
 ## 18. 过滤与表结构 TSDB
 
-### 18.1 AviaterRegexFilter
+Canal 表级过滤基于 **Aviator 2.2.1**（`com.googlecode.aviator`）+ 自定义 `regex` 函数；列级过滤为纯 Java，不经 Aviator。包名历史拼写为 **`aviater`**。
 
-```22:58:filter/src/main/java/com/alibaba/otter/canal/filter/aviater/AviaterRegexFilter.java
-public class AviaterRegexFilter implements CanalEventFilter<String> {
-    private static final String             FILTER_EXPRESSION = "regex(pattern,target)";
-    // pattern 按长度排序后 join 为 a|b|c，避免短模式误匹配长表名
-    public AviaterRegexFilter(String pattern, boolean defaultEmptyValue){
-        list.sort(COMPARATOR);
-        list = completionPattern(list);
-        this.pattern = StringUtils.join(list, PATTERN_SPLIT);
+### 18.1 为什么用 Aviator
+
+高 QPS 下需对 **`schema.table`** 做大量白名单/黑名单匹配（逗号多规则、Perl 正则）。Canal 的做法：
+
+1. **构造期** 预处理配置 → 固定 Aviator 表达式；
+2. **`AviatorEvaluator.compile(..., true)`** → 运行期只 `execute(env)`；
+3. 自定义 **`regex`** 对接 Apache ORO（`Perl5Matcher.matches`）+ **`PatternUtils`** Guava 软引用缓存。
+
+Aviator 在 Canal 里 **不是** 通用规则引擎，而是 **表名匹配与 MQ 路由的表达式运行时**。
+
+### 18.2 模块与类一览
+
+| 类 | 模块 | 输入 | Aviator 用法 |
+|----|------|------|--------------|
+| `AviaterRegexFilter` | `filter` | `CanalEventFilter<String>` | `regex(pattern,target)` + `RegexFunction` |
+| `AviaterSimpleFilter` | `filter` | 同上 | `include(list,target)`，精确表名 |
+| `AviaterELFilter` | `filter` | `CanalEventFilter<Entry>` | 动态 `execute(expression, env)` |
+| `RegexFunction` / `PatternUtils` | `filter` | — | ORO Pattern 缓存 |
+| `AviaterRegexFilter` | `connector-core` | `filter(String)` | 同算法副本，供 MQ 路由 |
+
+### 18.3 AviaterRegexFilter（生产默认）
+
+**编译与注册**：
+
+```26:31:filter/src/main/java/com/alibaba/otter/canal/filter/aviater/AviaterRegexFilter.java
+    private static final String FILTER_EXPRESSION = "regex(pattern,target)";
+    private final Expression exp = AviatorEvaluator.compile(FILTER_EXPRESSION, true);
+    static {
+        AviatorEvaluator.addFunction(regexFunction);
     }
 ```
 
-配置项 `canal.instance.filter.regex`（如 `.*\\..*`）在 `LogEventConvert` / `EntryEventSink.doFilter` 两处生效：解析阶段减少无效 Entry，Sink 阶段再滤一次 ROWDATA。
+**配置 → pattern 预处理**（构造函数）：
 
-### 18.2 TableMeta TSDB
+```
+canal.instance.filter.regex = mydb\\.order,mydb\\.user_.*
+  → split(',') → 按长度降序排序 → 每条加 ^...$ → join('|')
+```
+
+| 问题 | 示例 | 处理 |
+|------|------|------|
+| 短规则抢先 | `foo` 与 `foot` | 长规则优先 |
+| ORO 非全串匹配 | `foooo` 与 `f.*t` vs `fooooot` | 强制 `^...$` |
+
+**运行时**：
+
+```61:74:filter/src/main/java/com/alibaba/otter/canal/filter/aviater/AviaterRegexFilter.java
+    public boolean filter(String filtered) {
+        env.put("pattern", pattern);
+        env.put("target", filtered.toLowerCase());
+        return (Boolean) exp.execute(env);   // true = 保留
+    }
+```
+
+| 构造 | `defaultEmptyValue` | 空 pattern |
+|------|---------------------|------------|
+| 白名单 `eventFilter` | `true` | 全放行 |
+| 黑名单 `eventBlackFilter` | `false`（Spring 第二参数） | 全拦 |
+
+**RegexFunction**：
+
+```20:25:filter/src/main/java/com/alibaba/otter/canal/filter/aviater/RegexFunction.java
+    public AviatorObject call(Map env, AviatorObject arg1, AviatorObject arg2) {
+        return AviatorBoolean.valueOf(matcher.matches(text, PatternUtils.getPattern(pattern)));
+    }
+```
+
+`PatternUtils`：`CASE_INSENSITIVE | READ_ONLY | SINGLELINE`，Guava softValues 缓存。
+
+### 18.4 AviaterSimpleFilter 与 AviaterELFilter
+
+**SimpleFilter**（Spring 默认未用）：`include(list,target)`，配置 `s1.t1,s2.t2` 转小写 List，Aviator 2.x 序列包含语义（`AviaterFilterTest`）。
+
+**ELFilter**（扩展点）：
+
+```java
+new AviaterELFilter("str(entry.entryType) == 'ROWDATA'");
+// env: entry → CanalEntry.Entry；每次 execute，无 compile 缓存
+```
+
+### 18.5 流水线调用链
+
+```mermaid
+flowchart TB
+    subgraph config
+        IP[instance.properties filter.regex]
+        SUB[Client subscribe filter]
+    end
+    subgraph parse
+        AEP[AbstractMysqlEventParser]
+        LEC[LogEventConvert nameFilter]
+        TSDB[DatabaseTableMeta]
+    end
+    subgraph optional
+        EES[EntryEventSink.doFilter]
+    end
+    subgraph mq
+        MQU[MQMessageUtils]
+    end
+    IP --> AEP
+    SUB -->|subscribeChange| AEP
+    AEP --> LEC
+    AEP --> TSDB
+    LEC --> AviaterRegexFilter
+    EES -.->|默认未 wiring| AviaterRegexFilter
+    MQU --> AviaterRegexFilter
+```
+
+| 阶段 | 组件 | 默认启用 |
+|------|------|----------|
+| Parser | `LogEventConvert.nameFilter` / DDL `processFilter` | **是** |
+| TSDB | `DatabaseTableMeta` 写 meta 前 | enableTsdb 时 |
+| Sink | `EntryEventSink.doFilter` | **否** |
+| Client | `subscribe(filter)` → `setEventFilter` | 按客户端 |
+| MQ | `MQMessageUtils` partitionHash / dynamicTopic | MQ 模式 |
+
+### 18.6 Spring 装配与热更新
+
+```89:99:deployer/src/main/resources/spring/default-instance.xml
+		<property name="eventFilter">
+			<bean class="com.alibaba.otter.canal.filter.aviater.AviaterRegexFilter" >
+				<constructor-arg index="0" value="${canal.instance.filter.regex:.*\..*}" />
+			</bean>
+		</property>
+		<property name="eventBlackFilter">
+			<bean class="com.alibaba.otter.canal.filter.aviater.AviaterRegexFilter" >
+				<constructor-arg index="0" value="${canal.instance.filter.black.regex:}" />
+				<constructor-arg index="1" value="false" />
+			</bean>
+		</property>
+```
+
+注入 **`eventParser`**，不注入 `eventSink`。
+
+```53:58:parse/src/main/java/com/alibaba/otter/canal/parse/inbound/mysql/AbstractMysqlEventParser.java
+        if (eventFilter instanceof AviaterRegexFilter) {
+            convert.setNameFilter((AviaterRegexFilter) eventFilter);
+        }
+```
+
+`subscribeChange` 重建 `AviaterRegexFilter` → `setEventFilter`；`LogEventConvert.nameFilter` 为 **volatile**，无需重启 Parser。客户端 filter 写入 Meta ZK（§25），**覆盖** instance 级 regex。
+
+### 18.7 LogEventConvert 过滤点
+
+| 时机 | 方法 | 逻辑 |
+|------|------|------|
+| ROW 前 | `parseRowsEventForTableMeta` | `!nameFilter.filter(fullname)` → 跳过整行 |
+| ROW 前 | 同上 | `nameBlackFilter.filter` → 跳过 |
+| DDL | `processFilter` | 白/黑名单；RENAME **源或目标** 任一命中即保留 |
+| QUERY DML | `processFilter` | `filterQueryDml` 等，**非 Aviator** |
+
+表名格式 **`schema.table`**，比较时 **toLowerCase**。
+
+### 18.8 EntryEventSink（可选二层）
+
+```143:157:sink/src/main/java/com/alibaba/otter/canal/sink/entry/EntryEventSink.java
+    protected boolean doFilter(CanalEntry.Entry entry) {
+        if (filter != null && entry.getEntryType() == ROWDATA) {
+            return filter.filter(schema + "." + table);
+        }
+        return true;
+    }
+```
+
+默认 `filter == null`；过滤已在 Parser 完成。
+
+### 18.9 列级过滤（不用 Aviator）
+
+`canal.instance.filter.field` / `filter.black.field`：
+
+```properties
+canal.instance.filter.field=MYDB.ORDER:ID/USER_ID/AMOUNT
+```
+
+`AbstractEventParser.parseFieldFilterMap` → `LogEventConvert.parseOneRow` 内 **`needField`**（`List.contains`），减小 Entry 体积。
+
+与 Aviator **无关** 的 Parser 开关：`filter.query.dcl/dml/ddl`、`filter.rows`、`filter.dml.insert/update/delete`、`filter.druid.ddl`。
+
+### 18.10 MQ 路由（connector-core 副本）
+
+`MQMessageUtils` 对含通配符的 `partitionHash` / `dynamicTopic` 构造 **同算法** `AviaterRegexFilter`（避免 connector 依赖 parse 链），详见 §69。
+
+### 18.11 性能、FAQ 与阅读顺序
+
+| 点 | 行为 |
+|----|------|
+| 编译 | 每 `AviaterRegexFilter` 实例 compile 一次 |
+| `RegexFunction` | 静态块全局注册；filter 与 connector 各注册一次（同名覆盖） |
+| 热更新 | `volatile nameFilter`，subscribe 换引用 |
+
+**FAQ**：properties 中 `\\` 转义；逗号是 **OR 规则分隔** 非 Aviator `||`；黑白名单同时配置时须 **过白且不在黑**；Sink 二层默认 **未启用**。
+
+**阅读顺序**：`AviaterRegexFilter` → `RegexFunction` / `PatternUtils` → `AbstractMysqlEventParser` → `LogEventConvert` → `AbstractCanalInstance.subscribeChange` → `EntryEventSink` → `MQMessageUtils` → `AviaterFilterTest`。
+
+### 18.12 TableMeta TSDB
 
 `enableTsdb=true` 时，DDL 写入 TSDB（MySQL/H2），按 binlog 时间维护 **表结构版本**；解析 `TABLE_MAP_EVENT` + `table_id` 时查对应版本列元数据。
 
-解决：binlog 行事件只有 `table_id`，无列名；无 TSDB 则依赖当前库表结构，DDL 后可能列不匹配（`TableIdNotFoundException`）。
+解决：ROW binlog 只有 `table_id`；无 TSDB 则依赖当前库表 DDL，结构变化后可能 `TableIdNotFoundException`（§26）。
 
 ---
 
@@ -4820,48 +5003,16 @@ flowchart LR
 
 ---
 
-## 63. AviaterRegexFilter 表级与列级过滤
+## 63. AviaterRegexFilter 表级与列级过滤（已归并）
 
-### 63.1 表级：schema.table 正则
+> 正文已并入 **[§18 过滤与 Aviator](#18-过滤与表结构-tsdb)**（§18.3–§18.11）。配置速查：`canal.instance.filter.regex` / `black.regex` / `field` / `black.field`（§98）。
 
-配置：`canal.instance.filter.regex`（白名单，默认 `.*\..*`）、`canal.instance.filter.black.regex`（黑名单）。
-
-```61:74:filter/src/main/java/com/alibaba/otter/canal/filter/aviater/AviaterRegexFilter.java
-    public boolean filter(String filtered) {
-        env.put("pattern", pattern);           // 多规则用 | 连接，已 ^...$ 包裹
-        env.put("target", filtered.toLowerCase());  // 如 mydb.mytable
-        return (Boolean) exp.execute(env);   // regex(pattern, target)
-    }
-```
-
-**构造优化**：
-
-1. 逗号分隔多规则 → 按 **长度降序** 排序（避免 `foo` 抢先匹配 `foot`）
-2. 每条规则加 `^` `$` 全匹配
-3. `RegexFunction` 使用 Apache ORO `Perl5Matcher.matches`
-
-```20:26:filter/src/main/java/com/alibaba/otter/canal/filter/aviater/RegexFunction.java
-    public AviatorObject call(Map env, AviatorObject arg1, AviatorObject arg2) {
-        return AviatorBoolean.valueOf(matcher.matches(text, PatternUtils.getPattern(pattern)));
-    }
-```
-
-黑名单构造时 `defaultEmptyValue=false`：空 pattern **不匹配任何表**（全部过滤）。
-
-### 63.2 过滤生效点
-
-| 阶段 | 组件 | 对象 |
-|------|------|------|
-| Parser | `AbstractEventParser.eventFilter` | 解析后 Entry，表名 `schema.table` |
-| Parser | `LogEventConvert.nameFilter` | ROW 解析前可跳过 |
-| Sink | `EntryEventSink.doFilter` | 投递 Store 前二次过滤 |
-| 客户端 | `Sub.filter` / `subscribe(filter)` | Server 动态更新 Parser filter（§51） |
-
-客户端 subscribe 的 filter **覆盖** instance 默认 regex，实现 per-client 订阅。
-
-### 63.3 列级过滤
-
-`canal.instance.filter.field` / `filter.black.field` 格式：`schema.table:col1,col2`，注入 `LogEventConvert.fieldFilterMap`，在 `parseOneRow` 中跳过非关注列，减小 Entry 体积。
+| 想查 | 主读 |
+|------|------|
+| Aviator compile / regex 函数 | §18.3 |
+| 调用链 / Spring / 热更新 | §18.5–§18.8 |
+| 列级过滤 | §18.9 |
+| MQ 路由 regex | §18.10、§69 |
 
 ---
 
@@ -5336,7 +5487,7 @@ sequenceDiagram
 | 连不上 Master | 账号权限、网络、SSL | `REPLICATION SLAVE/CLIENT`；`MysqlConnector.negotiate` 日志 |
 | dump 立刻断开 | `slaveId` 冲突 | 全局唯一 `canal.instance.mysql.slaveId` |
 | `ServerLogPurgedException` | binlog 被清理 | 调大保留；`auto.reset.latest.pos.mode`；RDS 用 OSS 模式 §33 |
-| 无数据 / 位点不动 | 过滤掉所有表 | `filter.regex` / `filter.black.regex` §63 |
+| 无数据 / 位点不动 | 过滤掉所有表 | `filter.regex` / `filter.black.regex` **§18** |
 | GTID 丢事务 | ack 位点不在事务 END | §56 `ddlIsolation` / GTID ack 规则 |
 | 表结构解析失败 | TSDB 无历史 meta | `enableTsdb`；`filter.table.error` |
 | 主备不切 | 心跳未开或 `heartbeatHaEnable=false` | §71 detecting 配置 |
@@ -8148,6 +8299,7 @@ MySQL → Parser → Store
 
 | 想查… | 主读 | 延伸 |
 |--------|------|------|
+| Aviator / 表过滤 | **§18**（§18.3–§18.11） | §63（跳转）、§69 |
 | 全局 / 一页纸 | §103、§3、§5 | 导读六篇表 |
 | binlog 怎么读 | §6–§8 | **§7**（dbsync 深度）、§105、§109 |
 | TableMap/ROW/压缩事务 | §7.4–§7.8 | §62、§73 |
@@ -8636,6 +8788,7 @@ flowchart LR
 | Entry / EventType | §46（§46.5） | §113→§46.5 | |
 | MQ Producer | §31（§31.4） | §35.3、§106、§112→§31.4 | |
 | Manager 配置热更 | §35（§35.5） | §29、§34、§107、§111→§35.5 | |
+| Aviator / 表过滤 | §18（§18.3–§18.11） | §63→§18、§69 | 63 仅保留锚点 |
 | Cluster Client | §47 | §96 | 二选一即可 |
 | CanalConnectors | §49 | §100 | |
 | example 示例 | §65 | §108 | |
@@ -8655,8 +8808,7 @@ flowchart LR
 | MQ 虚拟客户端 | §19 | §57、§97 | |
 | Session / Netty | §15 | §80、§87 | |
 | 多流 / Group 归并 | §33、§91（§91.6） | §95、group-instance |
-| ddlIsolation 分批 | **§56.4** | §81.8、§76.10 | |
-| Adapter 总览 | §13 | §44、§60–§64、§102 | |
+| Adapter 总览 | §13 | §44、§60–§64、§102 |
 | Binlog 拉流 / dbsync | **§7**（§7.4–§7.18） | §6、§105、§109、§67 | TableMap、ROW、seek、LogBuffer、压缩事务 |
 | LogEvent → Entry | **§8** | §62 | parseOneRow、过滤、TransactionBuffer |
 | 背压 / 缓冲 | **§5.6** | §9.5、§16.3、§54、§81、§97 | 三层 ring + MQ |
