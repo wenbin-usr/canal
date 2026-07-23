@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1240" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1240" viewBox="0 0 1500 1240" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
   <defs>
     <!-- 整体背景渐变 -->
     <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
@@ -168,6 +168,8 @@
   <text x="750" y="72" text-anchor="middle" font-size="13" fill="#8C8C8C" letter-spacing="3">MySQL Binlog Incremental Subscription &amp; Consumption</text>
   <line x1="540" y1="84" x2="960" y2="84" stroke="#1890FF" stroke-width="2" opacity="0.5"/>
 
+  <text x="750" y="104" text-anchor="middle" font-size="11" fill="#8C8C8C" opacity="0.75">alibaba/canal · 基于 MySQL 数据库增量日志解析，提供增量数据订阅与消费</text>
+
   <!-- ============ 第1层 数据源 ============ -->
   <g id="layer-source">
     <text x="60" y="118" font-size="14" font-weight="700" fill="#595959">① 数据源层 / DataSource</text>
@@ -236,7 +238,7 @@
     <!-- Server 标签 -->
     <rect x="56" y="236" width="220" height="24" rx="12" fill="#1890FF"/>
     <text x="166" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Canal Server  (deployer)</text>
-    <text x="288" y="253" font-size="11" fill="#8C8C8C">CanalLauncher → CanalController → CanalStarter</text>
+    <text x="288" y="257" font-size="11" fill="#8C8C8C">CanalLauncher → CanalController → CanalStarter</text>
 
     <!-- ===== 子层1: Driver + Parser + 辅助组件 ===== -->
     <text x="60" y="284" font-size="12" font-weight="700" fill="#595959">② 解析层 / Parse Driver &amp; EventParser</text>
@@ -607,7 +609,7 @@
     <g transform="translate(540,1110)" filter="url(#cardShadow)">
       <rect width="430" height="56" rx="10" fill="#FAFAFA" stroke="#8C8C8C" stroke-width="1.5"/>
       <text x="20" y="24" font-size="14" font-weight="700" fill="#434343">canal.deployer</text>
-      <text x="20" y="42" font-size="10" fill="#595959">CanalLauncher → CanalController → CanalStarter · InstanceConfig · admin/monitor</text>
+      <text x="20" y="42" font-size="10" fill="#595959">CanalLauncher → CanalController → CanalStarter · InstanceConfig</text>
       <text x="410" y="34" text-anchor="end" font-size="10" fill="#595959" opacity="0.85">启动入口</text>
     </g>
 
@@ -621,9 +623,9 @@
   </g>
 
   <!-- Admin → Server 反向配置流向 -->
-  <path d="M285,1110 L285,1080 L1305,1080 L1305,876" fill="none" stroke="#2F54EB" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.55"/>
+  <path d="M285,1110 L285,1102 L50,1102 L50,746" fill="none" stroke="#2F54EB" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.55"/>
   <!-- Prometheus 拉 -->
-  <path d="M1220,1110 L1220,1085 L770,1085 L770,876" fill="none" stroke="#EB2F96" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+  <path d="M1220,1110 L1220,1106 L1450,1106 L1450,746" fill="none" stroke="#EB2F96" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
 
   <!-- 图例 -->
   <g id="legend" transform="translate(280,1190)">
@@ -642,7 +644,4 @@
     <line x1="664" y1="20" x2="692" y2="20" stroke="#EB2F96" stroke-width="1.5" stroke-dasharray="4 3"/>
     <text x="700" y="24" font-size="10" fill="#595959">监控采集</text>
   </g>
-
-  <!-- 底部署名 -->
-  <text x="750" y="1232" text-anchor="middle" font-size="10" fill="#8C8C8C" opacity="0.7">alibaba/canal · 基于 MySQL 数据库增量日志解析，提供增量数据订阅与消费</text>
 </svg>
