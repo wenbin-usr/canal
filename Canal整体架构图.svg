@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1240" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <!-- 整体背景渐变 -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7FAFC"/>
+      <stop offset="100%" stop-color="#EEF2F8"/>
+    </linearGradient>
+
+    <!-- 标题渐变 -->
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B4F8B"/>
+      <stop offset="50%" stop-color="#1890FF"/>
+      <stop offset="100%" stop-color="#13C2C2"/>
+    </linearGradient>
+
+    <!-- Canal Server 外框渐变 -->
+    <linearGradient id="canalBoxGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2F7FE"/>
+    </linearGradient>
+
+    <!-- 数据源渐变 -->
+    <linearGradient id="srcGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7E6"/>
+      <stop offset="100%" stop-color="#FFE7BA"/>
+    </linearGradient>
+
+    <!-- Parser 渐变 -->
+    <linearGradient id="parserGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6F4FF"/>
+      <stop offset="100%" stop-color="#BAE0FF"/>
+    </linearGradient>
+
+    <!-- Driver 渐变 -->
+    <linearGradient id="driverGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0F6"/>
+      <stop offset="100%" stop-color="#FFD6E7"/>
+    </linearGradient>
+
+    <!-- Filter 渐变 -->
+    <linearGradient id="filterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F9F0FF"/>
+      <stop offset="100%" stop-color="#EFDBFF"/>
+    </linearGradient>
+
+    <!-- Sink 渐变 -->
+    <linearGradient id="sinkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6FFFB"/>
+      <stop offset="100%" stop-color="#B5F5EC"/>
+    </linearGradient>
+
+    <!-- Store 渐变 -->
+    <linearGradient id="storeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6FFED"/>
+      <stop offset="100%" stop-color="#D9F7BE"/>
+    </linearGradient>
+
+    <!-- Meta 渐变 -->
+    <linearGradient id="metaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF2E8"/>
+      <stop offset="100%" stop-color="#FFD8BF"/>
+    </linearGradient>
+
+    <!-- HA/Position 渐变 -->
+    <linearGradient id="haGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0F5FF"/>
+      <stop offset="100%" stop-color="#D6E4FF"/>
+    </linearGradient>
+
+    <!-- TSDB 渐变 -->
+    <linearGradient id="tsdbGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCFFE6"/>
+      <stop offset="100%" stop-color="#EAFF8F"/>
+    </linearGradient>
+
+    <!-- Instance 渐变 -->
+    <linearGradient id="instanceGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6F4FF"/>
+      <stop offset="100%" stop-color="#91CAFF"/>
+    </linearGradient>
+
+    <!-- Server 渐变 -->
+    <linearGradient id="serverGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF1F0"/>
+      <stop offset="100%" stop-color="#FFCCC7"/>
+    </linearGradient>
+
+    <!-- Protocol 渐变 -->
+    <linearGradient id="protoGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0F5FF"/>
+      <stop offset="100%" stop-color="#ADC6FF"/>
+    </linearGradient>
+
+    <!-- Connector 渐变 -->
+    <linearGradient id="connGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBE6"/>
+      <stop offset="100%" stop-color="#FFEFB8"/>
+    </linearGradient>
+
+    <!-- Client 渐变 -->
+    <linearGradient id="clientGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6FFED"/>
+      <stop offset="100%" stop-color="#B7EB8F"/>
+    </linearGradient>
+
+    <!-- Adapter 渐变 -->
+    <linearGradient id="adapterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0F6"/>
+      <stop offset="100%" stop-color="#FFADD2"/>
+    </linearGradient>
+
+    <!-- Admin 渐变 -->
+    <linearGradient id="adminGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0F5FF"/>
+      <stop offset="100%" stop-color="#85A5FF"/>
+    </linearGradient>
+
+    <!-- Monitor 渐变 -->
+    <linearGradient id="monGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0F6"/>
+      <stop offset="100%" stop-color="#FF85C0"/>
+    </linearGradient>
+
+    <!-- 卡片阴影 -->
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="1.5" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.12"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- 箭头 marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1890FF"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8C8C8C"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FA8C16"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52C41A"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#722ED1"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1500" height="1240" fill="url(#bgGrad)"/>
+
+  <!-- 装饰背景圆 -->
+  <circle cx="120" cy="80" r="180" fill="#1890FF" opacity="0.04"/>
+  <circle cx="1380" cy="1100" r="220" fill="#13C2C2" opacity="0.04"/>
+  <circle cx="1430" cy="120" r="100" fill="#722ED1" opacity="0.03"/>
+
+  <!-- 标题 -->
+  <text x="750" y="48" text-anchor="middle" font-size="30" font-weight="700" fill="url(#titleGrad)" letter-spacing="2">Alibaba Canal  整体架构图</text>
+  <text x="750" y="72" text-anchor="middle" font-size="13" fill="#8C8C8C" letter-spacing="3">MySQL Binlog Incremental Subscription &amp; Consumption</text>
+  <line x1="540" y1="84" x2="960" y2="84" stroke="#1890FF" stroke-width="2" opacity="0.5"/>
+
+  <!-- ============ 第1层 数据源 ============ -->
+  <g id="layer-source">
+    <text x="60" y="118" font-size="14" font-weight="700" fill="#595959">① 数据源层 / DataSource</text>
+
+    <!-- MySQL Master -->
+    <g transform="translate(110,140)" filter="url(#cardShadow)">
+      <rect width="240" height="90" rx="12" fill="url(#srcGrad)" stroke="#FA8C16" stroke-width="1.5"/>
+      <!-- 数据库图标 -->
+      <g transform="translate(20,20)">
+        <ellipse cx="20" cy="8" rx="18" ry="6" fill="#FA8C16"/>
+        <path d="M2,8 L2,38 a18,6 0 0 0 36,0 L38,8" fill="none" stroke="#FA8C16" stroke-width="2"/>
+        <ellipse cx="20" cy="8" rx="18" ry="6" fill="none" stroke="#FA8C16" stroke-width="2"/>
+        <path d="M2,20 a18,6 0 0 0 36,0" fill="none" stroke="#FA8C16" stroke-width="1.2" opacity="0.7"/>
+        <path d="M2,29 a18,6 0 0 0 36,0" fill="none" stroke="#FA8C16" stroke-width="1.2" opacity="0.7"/>
+      </g>
+      <text x="90" y="40" font-size="16" font-weight="700" fill="#874D00">MySQL Master</text>
+      <text x="90" y="60" font-size="11" fill="#AD6800">binary log (binlog events)</text>
+      <text x="90" y="76" font-size="10" fill="#AD6800" opacity="0.85">5.1.x ~ 8.0.x</text>
+    </g>
+
+    <!-- Local Binlog -->
+    <g transform="translate(390,140)" filter="url(#cardShadow)">
+      <rect width="240" height="90" rx="12" fill="url(#srcGrad)" stroke="#FA8C16" stroke-width="1.5"/>
+      <g transform="translate(20,18)">
+        <rect x="2" y="4" width="36" height="46" rx="3" fill="#FFF7E6" stroke="#FA8C16" stroke-width="1.5"/>
+        <line x1="8" y1="14" x2="32" y2="14" stroke="#FA8C16" stroke-width="1.2"/>
+        <line x1="8" y1="22" x2="32" y2="22" stroke="#FA8C16" stroke-width="1.2"/>
+        <line x1="8" y1="30" x2="32" y2="30" stroke="#FA8C16" stroke-width="1.2"/>
+        <line x1="8" y1="38" x2="26" y2="38" stroke="#FA8C16" stroke-width="1.2"/>
+      </g>
+      <text x="90" y="40" font-size="16" font-weight="700" fill="#874D00">Local Binlog</text>
+      <text x="90" y="60" font-size="11" fill="#AD6800">本地离线 binlog 文件</text>
+      <text x="90" y="76" font-size="10" fill="#AD6800" opacity="0.85">LocalBinlogEventParser</text>
+    </g>
+
+    <!-- Aliyun RDS -->
+    <g transform="translate(670,140)" filter="url(#cardShadow)">
+      <rect width="240" height="90" rx="12" fill="url(#srcGrad)" stroke="#FA8C16" stroke-width="1.5"/>
+      <g transform="translate(20,18)">
+        <path d="M20,4 L4,12 L4,30 a16,16 0 0 0 16,16 a16,16 0 0 0 16,-16 L36,12 z" fill="#FFF7E6" stroke="#FA8C16" stroke-width="1.5"/>
+        <path d="M12,24 L18,30 L28,18" fill="none" stroke="#FA8C16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="90" y="40" font-size="16" font-weight="700" fill="#874D00">Aliyun RDS</text>
+      <text x="90" y="60" font-size="11" fill="#AD6800">云数据库 / OSS binlog</text>
+      <text x="90" y="76" font-size="10" fill="#AD6800" opacity="0.85">自动主备切换 · 离线解析</text>
+    </g>
+
+    <!-- dump 协议说明 -->
+    <g transform="translate(940,140)">
+      <rect width="240" height="90" rx="12" fill="#FFFFFF" stroke="#D9D9D9" stroke-width="1" stroke-dasharray="4 3" filter="url(#softShadow)"/>
+      <text x="120" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="#595959">MySQL 主备复制协议</text>
+      <text x="120" y="52" text-anchor="middle" font-size="11" fill="#8C8C8C">canal 伪装 MySQL slave</text>
+      <text x="120" y="68" text-anchor="middle" font-size="11" fill="#8C8C8C">发送 dump → 推送 binlog</text>
+    </g>
+  </g>
+
+  <!-- 数据源 → Parser 流向箭头 -->
+  <path d="M230,232 L230,260 L290,260 L290,290" fill="none" stroke="#FA8C16" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <path d="M510,232 L510,260 L335,260 L335,290" fill="none" stroke="#FA8C16" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowOrange)"/>
+  <path d="M790,232 L790,260 L380,260 L380,290" fill="none" stroke="#FA8C16" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowOrange)"/>
+
+  <!-- ============ 第2层 Canal Server 核心架构 ============ -->
+  <g id="layer-canal-server">
+    <!-- 外框 -->
+    <rect x="40" y="246" width="1420" height="500" rx="16" fill="url(#canalBoxGrad)" stroke="#1890FF" stroke-width="2" stroke-dasharray="6 4" opacity="0.95"/>
+    <!-- Server 标签 -->
+    <rect x="56" y="236" width="220" height="24" rx="12" fill="#1890FF"/>
+    <text x="166" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Canal Server  (deployer)</text>
+    <text x="288" y="253" font-size="11" fill="#8C8C8C">CanalLauncher → CanalController → CanalStarter</text>
+
+    <!-- ===== 子层1: Driver + Parser + 辅助组件 ===== -->
+    <text x="60" y="284" font-size="12" font-weight="700" fill="#595959">② 解析层 / Parse Driver &amp; EventParser</text>
+
+    <!-- Driver -->
+    <g transform="translate(70,300)" filter="url(#cardShadow)">
+      <rect width="200" height="100" rx="10" fill="url(#driverGrad)" stroke="#EB2F96" stroke-width="1.5"/>
+      <text x="100" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#9E1068">canal.driver</text>
+      <line x1="20" y1="38" x2="180" y2="38" stroke="#EB2F96" stroke-width="0.8" opacity="0.5"/>
+      <text x="100" y="56" text-anchor="middle" font-size="11" fill="#74124D">MysqlConnection</text>
+      <text x="100" y="72" text-anchor="middle" font-size="11" fill="#74124D">ErosaConnection</text>
+      <text x="100" y="88" text-anchor="middle" font-size="10" fill="#74124D" opacity="0.8">协议交互 / 认证 / dump</text>
+    </g>
+
+    <!-- EventParser -->
+    <g transform="translate(300,300)" filter="url(#cardShadow)">
+      <rect width="260" height="100" rx="10" fill="url(#parserGrad)" stroke="#1890FF" stroke-width="1.5"/>
+      <text x="130" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#003A8C">canal.parse · EventParser</text>
+      <line x1="20" y1="36" x2="240" y2="36" stroke="#1890FF" stroke-width="0.8" opacity="0.5"/>
+      <text x="130" y="54" text-anchor="middle" font-size="11" fill="#003A8C">MysqlEventParser  ·  LocalBinlogEventParser</text>
+      <text x="130" y="70" text-anchor="middle" font-size="11" fill="#003A8C">DbsyncMysqlEventParser  ·  GroupEventParser</text>
+      <text x="130" y="86" text-anchor="middle" font-size="10" fill="#003A8C" opacity="0.85">MultiStageCoprocessor 多阶段协处理器</text>
+    </g>
+
+    <!-- Binlog Parser -->
+    <g transform="translate(590,300)" filter="url(#cardShadow)">
+      <rect width="200" height="100" rx="10" fill="url(#parserGrad)" stroke="#1890FF" stroke-width="1.5"/>
+      <text x="100" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#003A8C">BinlogParser</text>
+      <line x1="20" y1="38" x2="180" y2="38" stroke="#1890FF" stroke-width="0.8" opacity="0.5"/>
+      <text x="100" y="56" text-anchor="middle" font-size="11" fill="#003A8C">AbstractBinlogParser</text>
+      <text x="100" y="72" text-anchor="middle" font-size="11" fill="#003A8C">byte stream → Entry</text>
+      <text x="100" y="88" text-anchor="middle" font-size="10" fill="#003A8C" opacity="0.85">dbsync · ddl</text>
+    </g>
+
+    <!-- HAController + LogPositionManager -->
+    <g transform="translate(820,300)" filter="url(#cardShadow)">
+      <rect width="290" height="100" rx="10" fill="url(#haGrad)" stroke="#2F54EB" stroke-width="1.5"/>
+      <text x="145" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#10239E">HA Controller &amp; Position Manager</text>
+      <line x1="20" y1="36" x2="270" y2="36" stroke="#2F54EB" stroke-width="0.8" opacity="0.5"/>
+      <text x="145" y="54" text-anchor="middle" font-size="11" fill="#10239E">HeartBeatHAController · CanalHAController</text>
+      <text x="145" y="70" text-anchor="middle" font-size="11" fill="#10239E">Memory/Mixed/ZK/Meta LogPositionManager</text>
+      <text x="145" y="86" text-anchor="middle" font-size="10" fill="#10239E" opacity="0.85">主备切换 · 位点持久化</text>
+    </g>
+
+    <!-- TableMeta TSDB -->
+    <g transform="translate(1140,300)" filter="url(#cardShadow)">
+      <rect width="290" height="100" rx="10" fill="url(#tsdbGrad)" stroke="#A0D911" stroke-width="1.5"/>
+      <text x="145" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#5B8C00">TableMeta TSDB</text>
+      <line x1="20" y1="36" x2="270" y2="36" stroke="#A0D911" stroke-width="0.8" opacity="0.5"/>
+      <text x="145" y="54" text-anchor="middle" font-size="11" fill="#5B8C00">表结构时序数据库</text>
+      <text x="145" y="70" text-anchor="middle" font-size="11" fill="#5B8C00">MemoryTableMeta · HistoryRepository</text>
+      <text x="145" y="86" text-anchor="middle" font-size="10" fill="#5B8C00" opacity="0.85">DDL 回放 · 字段类型对齐</text>
+    </g>
+
+    <!-- Driver -> Parser -->
+    <path d="M270,350 L300,350" fill="none" stroke="#1890FF" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- Parser -> BinlogParser -->
+    <path d="M560,350 L590,350" fill="none" stroke="#1890FF" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- Parser <-> HA/Position -->
+    <path d="M560,330 L820,330" fill="none" stroke="#2F54EB" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrowPurple)"/>
+    <!-- Parser <-> TSDB -->
+    <path d="M790,370 L1140,370" fill="none" stroke="#A0D911" stroke-width="1.6" stroke-dasharray="5 3"/>
+
+    <!-- ===== 子层2: Filter + Sink + Store + Meta ===== -->
+    <text x="60" y="438" font-size="12" font-weight="700" fill="#595959">③ 桥接与存储层 / Filter · Sink · Store · Meta</text>
+
+    <!-- Filter -->
+    <g transform="translate(70,454)" filter="url(#cardShadow)">
+      <rect width="200" height="100" rx="10" fill="url(#filterGrad)" stroke="#722ED1" stroke-width="1.5"/>
+      <text x="100" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#391085">canal.filter</text>
+      <line x1="20" y1="38" x2="180" y2="38" stroke="#722ED1" stroke-width="0.8" opacity="0.5"/>
+      <text x="100" y="56" text-anchor="middle" font-size="11" fill="#391085">AviaterRegexFilter</text>
+      <text x="100" y="72" text-anchor="middle" font-size="11" fill="#391085">CanalEventFilter</text>
+      <text x="100" y="88" text-anchor="middle" font-size="10" fill="#391085" opacity="0.85">正则规则订阅过滤</text>
+    </g>
+
+    <!-- Sink -->
+    <g transform="translate(300,454)" filter="url(#cardShadow)">
+      <rect width="260" height="100" rx="10" fill="url(#sinkGrad)" stroke="#13C2C2" stroke-width="1.5"/>
+      <text x="130" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#006D75">canal.sink · EventSink</text>
+      <line x1="20" y1="36" x2="240" y2="36" stroke="#13C2C2" stroke-width="0.8" opacity="0.5"/>
+      <text x="130" y="54" text-anchor="middle" font-size="11" fill="#006D75">AbstractCanalEventSink · EntryEventSink</text>
+      <text x="130" y="70" text-anchor="middle" font-size="11" fill="#006D75">DownStreamHandler 链式处理</text>
+      <text x="130" y="86" text-anchor="middle" font-size="10" fill="#006D75" opacity="0.85">parser → store 数据桥接</text>
+    </g>
+
+    <!-- Store -->
+    <g transform="translate(590,454)" filter="url(#cardShadow)">
+      <rect width="200" height="100" rx="10" fill="url(#storeGrad)" stroke="#52C41A" stroke-width="1.5"/>
+      <text x="100" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#237804">canal.store</text>
+      <line x1="20" y1="38" x2="180" y2="38" stroke="#52C41A" stroke-width="0.8" opacity="0.5"/>
+      <text x="100" y="56" text-anchor="middle" font-size="11" fill="#237804">CanalEventStore</text>
+      <text x="100" y="72" text-anchor="middle" font-size="11" fill="#237804">MemoryEventStoreWithBuffer</text>
+      <text x="100" y="88" text-anchor="middle" font-size="10" fill="#237804" opacity="0.85">Disruptor RingBuffer</text>
+    </g>
+
+    <!-- Meta -->
+    <g transform="translate(820,454)" filter="url(#cardShadow)">
+      <rect width="290" height="100" rx="10" fill="url(#metaGrad)" stroke="#FA8C16" stroke-width="1.5"/>
+      <text x="145" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#874D00">canal.meta · MetaManager</text>
+      <line x1="20" y1="36" x2="270" y2="36" stroke="#FA8C16" stroke-width="0.8" opacity="0.5"/>
+      <text x="145" y="54" text-anchor="middle" font-size="11" fill="#874D00">Memory · File · Mixed · ZK · Period Mixed</text>
+      <text x="145" y="70" text-anchor="middle" font-size="11" fill="#874D00">CanalMetaManager · ClientIdentity</text>
+      <text x="145" y="86" text-anchor="middle" font-size="10" fill="#874D00" opacity="0.85">消费位点 / 订阅信息管理</text>
+    </g>
+
+    <!-- 公共 Common 模块 -->
+    <g transform="translate(1140,454)" filter="url(#cardShadow)">
+      <rect width="290" height="100" rx="10" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="145" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#434343">canal.common / dbsync</text>
+      <line x1="20" y1="36" x2="270" y2="36" stroke="#8C8C8C" stroke-width="0.8" opacity="0.5"/>
+      <text x="145" y="54" text-anchor="middle" font-size="11" fill="#595959">AbstractCanalLifeCycle · CanalLifeCycle</text>
+      <text x="145" y="70" text-anchor="middle" font-size="11" fill="#595959">AlarmHandler · MQConfig</text>
+      <text x="145" y="86" text-anchor="middle" font-size="10" fill="#595959" opacity="0.85">公共生命周期 / 工具 / 报警</text>
+    </g>
+
+    <!-- 流向 -->
+    <path d="M270,504 L300,504" fill="none" stroke="#722ED1" stroke-width="2" marker-end="url(#arrowPurple)"/>
+    <path d="M560,504 L590,504" fill="none" stroke="#13C2C2" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- BinlogParser -> Sink (跨层连接) -->
+    <path d="M690,400 L690,420 L430,420 L430,454" fill="none" stroke="#1890FF" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- Store <-> Meta -->
+    <path d="M790,490 L820,490" fill="none" stroke="#FA8C16" stroke-width="1.6" stroke-dasharray="5 3"/>
+
+    <!-- ===== 子层3: Instance + Server + Protocol ===== -->
+    <text x="60" y="588" font-size="12" font-weight="700" fill="#595959">④ 实例与服务层 / Instance · Server · Protocol</text>
+
+    <!-- Instance -->
+    <g transform="translate(70,604)" filter="url(#cardShadow)">
+      <rect width="290" height="120" rx="10" fill="url(#instanceGrad)" stroke="#1890FF" stroke-width="2"/>
+      <text x="145" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#003A8C">canal.instance · CanalInstance</text>
+      <line x1="20" y1="38" x2="270" y2="38" stroke="#1890FF" stroke-width="0.8" opacity="0.5"/>
+      <text x="145" y="58" text-anchor="middle" font-size="11" fill="#003A8C">AbstractCanalInstance · SpringCanalInstance</text>
+      <text x="145" y="74" text-anchor="middle" font-size="11" fill="#003A8C">ManagerCanalInstanceGenerator</text>
+      <!-- 组合关系标签 -->
+      <g transform="translate(15,84)">
+        <rect width="260" height="28" rx="6" fill="#FFFFFF" opacity="0.85"/>
+        <text x="130" y="18" text-anchor="middle" font-size="10" fill="#003A8C" font-weight="600">组合: parser + sink + store + meta + filter</text>
+      </g>
+    </g>
+
+    <!-- Embedded Server -->
+    <g transform="translate(390,604)" filter="url(#cardShadow)">
+      <rect width="220" height="120" rx="10" fill="url(#serverGrad)" stroke="#F5222D" stroke-width="1.5"/>
+      <text x="110" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#820014">CanalServerWithEmbedded</text>
+      <line x1="20" y1="38" x2="200" y2="38" stroke="#F5222D" stroke-width="0.8" opacity="0.5"/>
+      <text x="110" y="58" text-anchor="middle" font-size="11" fill="#820014">CanalService</text>
+      <text x="110" y="74" text-anchor="middle" font-size="11" fill="#820014">subscribe / get / ack</text>
+      <text x="110" y="90" text-anchor="middle" font-size="11" fill="#820014">rollback / unsubscribe</text>
+      <text x="110" y="106" text-anchor="middle" font-size="10" fill="#820014" opacity="0.85">嵌入式直接调用</text>
+    </g>
+
+    <!-- Netty Server -->
+    <g transform="translate(640,604)" filter="url(#cardShadow)">
+      <rect width="220" height="120" rx="10" fill="url(#serverGrad)" stroke="#F5222D" stroke-width="1.5"/>
+      <text x="110" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#820014">CanalServerWithNetty</text>
+      <line x1="20" y1="38" x2="200" y2="38" stroke="#F5222D" stroke-width="0.8" opacity="0.5"/>
+      <text x="110" y="58" text-anchor="middle" font-size="11" fill="#820014">SessionHandler · NettyUtils</text>
+      <text x="110" y="74" text-anchor="middle" font-size="11" fill="#820014">TCP 长连接通信</text>
+      <text x="110" y="90" text-anchor="middle" font-size="11" fill="#820014">ClientInstanceProfiler</text>
+      <text x="110" y="106" text-anchor="middle" font-size="10" fill="#820014" opacity="0.85">网络协议暴露</text>
+    </g>
+
+    <!-- Protocol -->
+    <g transform="translate(890,604)" filter="url(#cardShadow)">
+      <rect width="260" height="120" rx="10" fill="url(#protoGrad)" stroke="#597EF7" stroke-width="1.5"/>
+      <text x="130" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#10239E">canal.protocol (protobuf 3.0)</text>
+      <line x1="20" y1="38" x2="240" y2="38" stroke="#597EF7" stroke-width="0.8" opacity="0.5"/>
+      <text x="130" y="58" text-anchor="middle" font-size="11" fill="#10239E">CanalProtocol · EntryProtocol</text>
+      <text x="130" y="74" text-anchor="middle" font-size="11" fill="#10239E">AdminProtocol · CanalPacket</text>
+      <text x="130" y="90" text-anchor="middle" font-size="11" fill="#10239E">Message · FlatMessage · CanalEntry</text>
+      <text x="130" y="106" text-anchor="middle" font-size="10" fill="#10239E" opacity="0.85">ClientIdentity · Position · SecurityUtil</text>
+    </g>
+
+    <!-- MQ Starter -->
+    <g transform="translate(1180,604)" filter="url(#cardShadow)">
+      <rect width="250" height="120" rx="10" fill="url(#protoGrad)" stroke="#597EF7" stroke-width="1.5"/>
+      <text x="125" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#10239E">CanalMQStarter</text>
+      <line x1="20" y1="38" x2="230" y2="38" stroke="#597EF7" stroke-width="0.8" opacity="0.5"/>
+      <text x="125" y="58" text-anchor="middle" font-size="11" fill="#10239E">投递变更到 MQ 系统</text>
+      <text x="125" y="74" text-anchor="middle" font-size="11" fill="#10239E">CanalMQProducer</text>
+      <text x="125" y="90" text-anchor="middle" font-size="11" fill="#10239E">FlatMessage 序列化</text>
+      <text x="125" y="106" text-anchor="middle" font-size="10" fill="#10239E" opacity="0.85">异构语言消费</text>
+    </g>
+
+    <!-- Instance -> Embedded -->
+    <path d="M360,664 L390,664" fill="none" stroke="#1890FF" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- Embedded -> Netty -->
+    <path d="M610,664 L640,664" fill="none" stroke="#F5222D" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- Netty -> Protocol -->
+    <path d="M860,664 L890,664" fill="none" stroke="#597EF7" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- Protocol -> MQ -->
+    <path d="M1150,664 L1180,664" fill="none" stroke="#597EF7" stroke-width="2" marker-end="url(#arrow)"/>
+    <!-- Store -> Instance 反向引用 -->
+    <path d="M690,554 L690,575 L215,575 L215,604" fill="none" stroke="#52C41A" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7"/>
+    <text x="430" y="571" font-size="9" fill="#237804" opacity="0.85">store 注入</text>
+  </g>
+
+  <!-- Canal Server -> Connector 出口箭头 -->
+  <path d="M1010,724 L1010,758 L440,758 L440,790" fill="none" stroke="#1890FF" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <path d="M1305,724 L1305,758 L440,758" fill="none" stroke="#1890FF" stroke-width="2" stroke-dasharray="5 3" opacity="0.6"/>
+
+  <!-- ============ 第3层 Connector ============ -->
+  <g id="layer-connector">
+    <text x="60" y="780" font-size="14" font-weight="700" fill="#595959">⑤ 连接器层 / canal.connector</text>
+
+    <g transform="translate(70,796)" filter="url(#cardShadow)">
+      <rect width="160" height="80" rx="10" fill="url(#connGrad)" stroke="#FAAD14" stroke-width="1.5"/>
+      <text x="80" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#874D00">TCP</text>
+      <text x="80" y="48" text-anchor="middle" font-size="10" fill="#AD6800">tcp-connector</text>
+      <text x="80" y="66" text-anchor="middle" font-size="10" fill="#AD6800" opacity="0.85">原生长连接</text>
+    </g>
+    <g transform="translate(250,796)" filter="url(#cardShadow)">
+      <rect width="160" height="80" rx="10" fill="url(#connGrad)" stroke="#FAAD14" stroke-width="1.5"/>
+      <text x="80" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#874D00">Kafka</text>
+      <text x="80" y="48" text-anchor="middle" font-size="10" fill="#AD6800">kafka-connector</text>
+      <text x="80" y="66" text-anchor="middle" font-size="10" fill="#AD6800" opacity="0.85">高吞吐投递</text>
+    </g>
+    <g transform="translate(430,796)" filter="url(#cardShadow)">
+      <rect width="160" height="80" rx="10" fill="url(#connGrad)" stroke="#FAAD14" stroke-width="1.5"/>
+      <text x="80" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#874D00">RocketMQ</text>
+      <text x="80" y="48" text-anchor="middle" font-size="10" fill="#AD6800">rocketmq-connector</text>
+      <text x="80" y="66" text-anchor="middle" font-size="10" fill="#AD6800" opacity="0.85">阿里 MQ</text>
+    </g>
+    <g transform="translate(610,796)" filter="url(#cardShadow)">
+      <rect width="160" height="80" rx="10" fill="url(#connGrad)" stroke="#FAAD14" stroke-width="1.5"/>
+      <text x="80" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#874D00">RabbitMQ</text>
+      <text x="80" y="48" text-anchor="middle" font-size="10" fill="#AD6800">rabbitmq-connector</text>
+      <text x="80" y="66" text-anchor="middle" font-size="10" fill="#AD6800" opacity="0.85">AMQP 协议</text>
+    </g>
+    <g transform="translate(790,796)" filter="url(#cardShadow)">
+      <rect width="160" height="80" rx="10" fill="url(#connGrad)" stroke="#FAAD14" stroke-width="1.5"/>
+      <text x="80" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#874D00">PulsarMQ</text>
+      <text x="80" y="48" text-anchor="middle" font-size="10" fill="#AD6800">pulsarmq-connector</text>
+      <text x="80" y="66" text-anchor="middle" font-size="10" fill="#AD6800" opacity="0.85">云原生 MQ</text>
+    </g>
+    <!-- Connector core -->
+    <g transform="translate(990,796)" filter="url(#cardShadow)">
+      <rect width="440" height="80" rx="10" fill="#FFFFFF" stroke="#FAAD14" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="220" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#874D00">canal.connector.core</text>
+      <text x="220" y="48" text-anchor="middle" font-size="10" fill="#AD6800">CanalMQProducer · 投递策略 · 重试 / 分区路由</text>
+      <text x="220" y="66" text-anchor="middle" font-size="10" fill="#AD6800" opacity="0.85">统一抽象 · 动态加载</text>
+    </g>
+  </g>
+
+  <!-- Connector -> Client/Adapter 流向 -->
+  <path d="M150,876 L150,910" fill="none" stroke="#52C41A" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M330,876 L330,910" fill="none" stroke="#52C41A" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowGreen)"/>
+  <path d="M510,876 L510,910" fill="none" stroke="#52C41A" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowGreen)"/>
+  <path d="M690,876 L690,910" fill="none" stroke="#C41D7F" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M870,876 L870,910" fill="none" stroke="#C41D7F" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ============ 第4层 Client + Adapter ============ -->
+  <g id="layer-consumer">
+    <text x="60" y="900" font-size="14" font-weight="700" fill="#595959">⑥ 消费层 / Client · Client-Adapter</text>
+
+    <!-- Client SDK -->
+    <g transform="translate(70,916)" filter="url(#cardShadow)">
+      <rect width="500" height="180" rx="12" fill="url(#clientGrad)" stroke="#389E0D" stroke-width="1.5"/>
+      <text x="250" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#135200">canal.client · 多语言客户端 SDK</text>
+      <line x1="20" y1="38" x2="480" y2="38" stroke="#389E0D" stroke-width="0.8" opacity="0.5"/>
+
+      <g transform="translate(20,52)">
+        <rect width="140" height="36" rx="6" fill="#FFFFFF" stroke="#389E0D" stroke-width="1"/>
+        <text x="70" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#237804">Java (官方)</text>
+      </g>
+      <g transform="translate(170,52)">
+        <rect width="140" height="36" rx="6" fill="#FFFFFF" stroke="#389E0D" stroke-width="1"/>
+        <text x="70" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#237804">Go · canal-go</text>
+      </g>
+      <g transform="translate(320,52)">
+        <rect width="160" height="36" rx="6" fill="#FFFFFF" stroke="#389E0D" stroke-width="1"/>
+        <text x="80" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#237804">C# · CanalSharp</text>
+      </g>
+      <g transform="translate(20,96)">
+        <rect width="140" height="36" rx="6" fill="#FFFFFF" stroke="#389E0D" stroke-width="1"/>
+        <text x="70" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#237804">Python</text>
+      </g>
+      <g transform="translate(170,96)">
+        <rect width="140" height="36" rx="6" fill="#FFFFFF" stroke="#389E0D" stroke-width="1"/>
+        <text x="70" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#237804">Rust · canal-rs</text>
+      </g>
+      <g transform="translate(320,96)">
+        <rect width="160" height="36" rx="6" fill="#FFFFFF" stroke="#389E0D" stroke-width="1"/>
+        <text x="80" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#237804">PHP / Node.js</text>
+      </g>
+
+      <text x="250" y="156" text-anchor="middle" font-size="10" fill="#237804" opacity="0.85">SimpleCanalConnector · ClusterCanalConnector</text>
+      <text x="250" y="170" text-anchor="middle" font-size="10" fill="#237804" opacity="0.85">ClientRunningMonitor / 集群故障切换</text>
+    </g>
+
+    <!-- Client-Adapter -->
+    <g transform="translate(620,916)" filter="url(#cardShadow)">
+      <rect width="810" height="180" rx="12" fill="url(#adapterGrad)" stroke="#C41D7F" stroke-width="1.5"/>
+      <text x="405" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#780650">canal.client-adapter · 异构存储适配器（自动同步）</text>
+      <line x1="20" y1="38" x2="790" y2="38" stroke="#C41D7F" stroke-width="0.8" opacity="0.5"/>
+
+      <!-- 适配器卡片 -->
+      <g transform="translate(20,52)">
+        <rect width="120" height="56" rx="8" fill="#FFFFFF" stroke="#C41D7F" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#780650">Elasticsearch</text>
+        <text x="60" y="40" text-anchor="middle" font-size="9" fill="#9E1068">es6x / es7x / es8x</text>
+        <text x="60" y="52" text-anchor="middle" font-size="9" fill="#9E1068">escore</text>
+      </g>
+      <g transform="translate(150,52)">
+        <rect width="120" height="56" rx="8" fill="#FFFFFF" stroke="#C41D7F" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#780650">RDB</text>
+        <text x="60" y="40" text-anchor="middle" font-size="9" fill="#9E1068">MySQL / Oracle</text>
+        <text x="60" y="52" text-anchor="middle" font-size="9" fill="#9E1068">rdb-adapter</text>
+      </g>
+      <g transform="translate(280,52)">
+        <rect width="120" height="56" rx="8" fill="#FFFFFF" stroke="#C41D7F" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#780650">HBase</text>
+        <text x="60" y="40" text-anchor="middle" font-size="9" fill="#9E1068">hbase-adapter</text>
+        <text x="60" y="52" text-anchor="middle" font-size="9" fill="#9E1068">列式存储</text>
+      </g>
+      <g transform="translate(410,52)">
+        <rect width="120" height="56" rx="8" fill="#FFFFFF" stroke="#C41D7F" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#780650">ClickHouse</text>
+        <text x="60" y="40" text-anchor="middle" font-size="9" fill="#9E1068">clickhouse</text>
+        <text x="60" y="52" text-anchor="middle" font-size="9" fill="#9E1068">OLAP 实时入库</text>
+      </g>
+      <g transform="translate(540,52)">
+        <rect width="120" height="56" rx="8" fill="#FFFFFF" stroke="#C41D7F" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#780650">Kudu</text>
+        <text x="60" y="40" text-anchor="middle" font-size="9" fill="#9E1068">kudu-adapter</text>
+        <text x="60" y="52" text-anchor="middle" font-size="9" fill="#9E1068">快速分析</text>
+      </g>
+      <g transform="translate(670,52)">
+        <rect width="120" height="56" rx="8" fill="#FFFFFF" stroke="#C41D7F" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#780650">Phoenix</text>
+        <text x="60" y="40" text-anchor="middle" font-size="9" fill="#9E1068">phoenix-adapter</text>
+        <text x="60" y="52" text-anchor="middle" font-size="9" fill="#9E1068">HBase SQL</text>
+      </g>
+
+      <g transform="translate(20,116)">
+        <rect width="120" height="36" rx="6" fill="#FFFFFF" stroke="#C41D7F" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#780650">Tablestore</text>
+      </g>
+      <g transform="translate(150,116)">
+        <rect width="120" height="36" rx="6" fill="#FFFFFF" stroke="#C41D7F" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#780650">Logger</text>
+      </g>
+      <g transform="translate(280,116)">
+        <rect width="220" height="36" rx="6" fill="#FFFFFF" stroke="#C41D7F" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="110" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#780650">common · launcher · 同步 ETL</text>
+      </g>
+      <g transform="translate(510,116)">
+        <rect width="280" height="36" rx="6" fill="#780650"/>
+        <text x="140" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">AdapterLoader · SPI 动态加载</text>
+      </g>
+
+      <text x="405" y="170" text-anchor="middle" font-size="10" fill="#780650" opacity="0.85">CanalAdapterWorker · 消费 MQ/TCP → 转换 → 写入下游存储</text>
+    </g>
+  </g>
+
+  <!-- ============ 侧边栏: Admin + Deployer + Monitor ============ -->
+  <g id="layer-ops">
+    <!-- Canal Admin -->
+    <g transform="translate(70,1110)" filter="url(#cardShadow)">
+      <rect width="430" height="56" rx="10" fill="url(#adminGrad)" stroke="#2F54EB" stroke-width="1.5"/>
+      <text x="20" y="24" font-size="14" font-weight="700" fill="#10239E">canal-admin (WebUI)</text>
+      <text x="20" y="42" font-size="10" fill="#2F54EB">admin-web / admin-ui · 配置管理 · 任务调度 · 在线白屏运维</text>
+      <text x="410" y="34" text-anchor="end" font-size="10" fill="#2F54EB" opacity="0.85">↔ Server (动态配置)</text>
+    </g>
+
+    <!-- Deployer -->
+    <g transform="translate(540,1110)" filter="url(#cardShadow)">
+      <rect width="430" height="56" rx="10" fill="#FAFAFA" stroke="#8C8C8C" stroke-width="1.5"/>
+      <text x="20" y="24" font-size="14" font-weight="700" fill="#434343">canal.deployer</text>
+      <text x="20" y="42" font-size="10" fill="#595959">CanalLauncher → CanalController → CanalStarter · InstanceConfig · admin/monitor</text>
+      <text x="410" y="34" text-anchor="end" font-size="10" fill="#595959" opacity="0.85">启动入口</text>
+    </g>
+
+    <!-- Prometheus Monitor -->
+    <g transform="translate(1010,1110)" filter="url(#cardShadow)">
+      <rect width="420" height="56" rx="10" fill="url(#monGrad)" stroke="#EB2F96" stroke-width="1.5"/>
+      <text x="20" y="24" font-size="14" font-weight="700" fill="#9E1068">prometheus 监控</text>
+      <text x="20" y="42" font-size="10" fill="#9E1068">canal.prometheus · Metrics 暴露 · Grafana 集成 · 性能/延迟可视化</text>
+      <text x="400" y="34" text-anchor="end" font-size="10" fill="#9E1068" opacity="0.85">← 拉取指标</text>
+    </g>
+  </g>
+
+  <!-- Admin → Server 反向配置流向 -->
+  <path d="M285,1110 L285,1080 L1305,1080 L1305,876" fill="none" stroke="#2F54EB" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.55"/>
+  <!-- Prometheus 拉 -->
+  <path d="M1220,1110 L1220,1085 L770,1085 L770,876" fill="none" stroke="#EB2F96" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+
+  <!-- 图例 -->
+  <g id="legend" transform="translate(280,1190)">
+    <rect width="940" height="38" rx="8" fill="#FFFFFF" stroke="#D9D9D9" stroke-width="1" filter="url(#softShadow)"/>
+    <text x="14" y="24" font-size="11" font-weight="700" fill="#262626">数据流向图例</text>
+    <line x1="110" y1="20" x2="138" y2="20" stroke="#1890FF" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="146" y="24" font-size="10" fill="#595959">主数据流</text>
+    <line x1="222" y1="20" x2="250" y2="20" stroke="#1890FF" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+    <text x="258" y="24" font-size="10" fill="#595959">备选路径</text>
+    <line x1="334" y1="20" x2="362" y2="20" stroke="#2F54EB" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="370" y="24" font-size="10" fill="#595959">配置/管理</text>
+    <line x1="446" y1="20" x2="474" y2="20" stroke="#FA8C16" stroke-width="2" marker-end="url(#arrowOrange)"/>
+    <text x="482" y="24" font-size="10" fill="#595959">binlog 流</text>
+    <line x1="552" y1="20" x2="580" y2="20" stroke="#52C41A" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <text x="588" y="24" font-size="10" fill="#595959">订阅消费</text>
+    <line x1="664" y1="20" x2="692" y2="20" stroke="#EB2F96" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="700" y="24" font-size="10" fill="#595959">监控采集</text>
+  </g>
+
+  <!-- 底部署名 -->
+  <text x="750" y="1232" text-anchor="middle" font-size="10" fill="#8C8C8C" opacity="0.7">alibaba/canal · 基于 MySQL 数据库增量日志解析，提供增量数据订阅与消费</text>
+</svg>
