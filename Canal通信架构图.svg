@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1120" viewBox="0 0 1520 1120" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFD"/>
+      <stop offset="100%" stop-color="#EDF1F8"/>
+    </linearGradient>
+    <linearGradient id="adminGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF4FF"/>
+      <stop offset="100%" stop-color="#D6E8FB"/>
+    </linearGradient>
+    <linearGradient id="serverGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECF2FB"/>
+    </linearGradient>
+    <linearGradient id="clientGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2FBEF"/>
+      <stop offset="100%" stop-color="#E2F3D8"/>
+    </linearGradient>
+    <linearGradient id="mysqlGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7E6"/>
+      <stop offset="100%" stop-color="#FFE3B0"/>
+    </linearGradient>
+    <linearGradient id="zkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4ECFF"/>
+      <stop offset="100%" stop-color="#E2D2FB"/>
+    </linearGradient>
+    <linearGradient id="mqGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6FFFB"/>
+      <stop offset="100%" stop-color="#BDF2E9"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#9AA7BD" flood-opacity="0.28"/>
+    </filter>
+    <marker id="arrow-A" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#722ED1"/>
+    </marker>
+    <marker id="arrow-B" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FA541C"/>
+    </marker>
+    <marker id="arrow-C" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1890FF"/>
+    </marker>
+    <marker id="arrow-D" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#13A8A8"/>
+    </marker>
+    <marker id="arrow-E" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FA8C16"/>
+    </marker>
+    <marker id="arrow-F" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52C41A"/>
+    </marker>
+    <marker id="arrow-GR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9AA7BD"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1520" height="1120" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="760" y="42" text-anchor="middle" font-size="25" font-weight="700" fill="#0B3D78">Canal 控制台 / Canal Server / 客户端 通信架构总览</text>
+  <text x="760" y="66" text-anchor="middle" font-size="13" fill="#5A6B82">基于源码：admin(admin-web) · deployer(CanalServer) · client / client-adapter    端口：数据 :11111  管理 :11110  REST :8089</text>
+
+  <!-- ============ Canal Admin 控制台 ============ -->
+  <g id="admin">
+    <rect x="350" y="82" width="770" height="200" rx="14" fill="url(#adminGrad)" stroke="#1890FF" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <text x="365" y="106" font-size="16" font-weight="700" fill="#0B5FAE">Canal Admin 控制台（admin-web · Spring Boot · REST :8089）</text>
+    <text x="365" y="123" font-size="11" fill="#5A6B82">配置管理 · 集群/节点/实例 · 用户认证（scramble411）</text>
+    <!-- cards -->
+    <rect x="375" y="128" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#9CC6F0" stroke-width="1.1"/>
+    <text x="550" y="152" text-anchor="middle" font-size="13" font-weight="600" fill="#1D3557">Web 管理控制台</text>
+    <text x="550" y="172" text-anchor="middle" font-size="11" fill="#5A6B82">集群 / 节点 / 实例 / 配置 / 用户</text>
+
+    <rect x="745" y="128" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#9CC6F0" stroke-width="1.1"/>
+    <text x="920" y="152" text-anchor="middle" font-size="13" font-weight="600" fill="#1D3557">配置库（Ebean ORM）</text>
+    <text x="920" y="172" text-anchor="middle" font-size="10.5" fill="#5A6B82">canal_config · canal_instance_config · node_server</text>
+
+    <rect x="375" y="210" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#1890FF" stroke-width="1.4"/>
+    <text x="550" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#0B5FAE">PollingConfigController</text>
+    <text x="550" y="254" text-anchor="middle" font-size="10" fill="#5A6B82">GET /api/v1/config/{server,instance,instances}_polling</text>
+
+    <rect x="745" y="210" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#FA541C" stroke-width="1.4"/>
+    <text x="920" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#C53D11">SimpleAdminConnector</text>
+    <text x="920" y="254" text-anchor="middle" font-size="11" fill="#5A6B82">Netty 管理客户端 → :11110</text>
+  </g>
+
+  <!-- ============ Canal Server ============ -->
+  <g id="server">
+    <rect x="350" y="360" width="770" height="345" rx="14" fill="url(#serverGrad)" stroke="#0B3D78" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <text x="365" y="384" font-size="16" font-weight="700" fill="#0B3D78">Canal Server（deployer：CanalLauncher → CanalStarter → CanalController）</text>
+    <text x="365" y="401" font-size="11" fill="#5A6B82">serverMode = tcp | kafka | rocketmq | rabbitmq | pulsar     ·     metrics :11112</text>
+
+    <!-- pipeline label -->
+    <text x="365" y="426" font-size="11.5" font-weight="600" fill="#0B3D78">binlog 解析管线</text>
+    <!-- Parser -->
+    <rect x="485" y="495" width="140" height="80" rx="9" fill="#FFFFFF" stroke="#8FB3D9" stroke-width="1.1"/>
+    <text x="555" y="520" text-anchor="middle" font-size="13" font-weight="600" fill="#1D3557">Parser</text>
+    <text x="555" y="540" text-anchor="middle" font-size="10.5" fill="#5A6B82">MysqlConnection</text>
+    <text x="555" y="556" text-anchor="middle" font-size="10.5" fill="#5A6B82">伪装 slave dump</text>
+    <!-- EventSink -->
+    <rect x="645" y="495" width="120" height="80" rx="9" fill="#FFFFFF" stroke="#8FB3D9" stroke-width="1.1"/>
+    <text x="705" y="528" text-anchor="middle" font-size="13" font-weight="600" fill="#1D3557">EventSink</text>
+    <text x="705" y="548" text-anchor="middle" font-size="10.5" fill="#5A6B82">过滤 / 聚合</text>
+    <!-- EventStore -->
+    <rect x="785" y="495" width="200" height="80" rx="9" fill="#FFFFFF" stroke="#8FB3D9" stroke-width="1.1"/>
+    <text x="885" y="520" text-anchor="middle" font-size="13" font-weight="600" fill="#1D3557">EventStore</text>
+    <text x="885" y="540" text-anchor="middle" font-size="10.5" fill="#5A6B82">RingBuffer 环形缓冲</text>
+    <text x="885" y="556" text-anchor="middle" font-size="10.5" fill="#5A6B82">暂存 binlog Event</text>
+    <!-- pipeline arrows -->
+    <path d="M625,535 L645,535" fill="none" stroke="#9AA7BD" stroke-width="1.8" marker-end="url(#arrow-GR)"/>
+    <path d="M765,535 L785,535" fill="none" stroke="#9AA7BD" stroke-width="1.8" marker-end="url(#arrow-GR)"/>
+
+    <line x1="365" y1="585" x2="1105" y2="585" stroke="#C8D6EA" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="365" y="577" font-size="11.5" font-weight="600" fill="#0B3D78">对外网络服务</text>
+
+    <!-- top strip: admin-facing -->
+    <rect x="375" y="410" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#722ED1" stroke-width="1.4"/>
+    <text x="550" y="434" text-anchor="middle" font-size="13" font-weight="600" fill="#5B2BB0">ManagerInstanceConfigMonitor</text>
+    <text x="550" y="454" text-anchor="middle" font-size="10.5" fill="#5A6B82">HTTP 客户端 · 每 5s 轮询 · md5 比对配置</text>
+
+    <rect x="745" y="410" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#FA541C" stroke-width="1.4"/>
+    <text x="920" y="434" text-anchor="middle" font-size="13" font-weight="600" fill="#C53D11">CanalAdminWithNetty</text>
+    <text x="920" y="454" text-anchor="middle" font-size="10.5" fill="#5A6B82">管理端口 TCP :11110 · start/stop/list/log</text>
+
+    <!-- bottom strip: client-facing -->
+    <rect x="375" y="595" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#1890FF" stroke-width="1.4"/>
+    <text x="550" y="619" text-anchor="middle" font-size="13" font-weight="600" fill="#0B5FAE">CanalServerWithNetty</text>
+    <text x="550" y="639" text-anchor="middle" font-size="10.5" fill="#5A6B82">数据端口 TCP :11111 · sub/get/ack/rollback</text>
+
+    <rect x="745" y="595" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#13A8A8" stroke-width="1.4"/>
+    <text x="920" y="619" text-anchor="middle" font-size="13" font-weight="600" fill="#0E8077">CanalMQStarter</text>
+    <text x="920" y="639" text-anchor="middle" font-size="10.5" fill="#5A6B82">MQ Producer（非 tcp 模式）→ Kafka/RocketMQ…</text>
+
+    <!-- internal data flow Store -> services -->
+    <path d="M885,575 L885,595" fill="none" stroke="#9AA7BD" stroke-width="1.8" marker-end="url(#arrow-GR)"/>
+    <path d="M810,575 L810,587 L700,587 L700,595" fill="none" stroke="#9AA7BD" stroke-width="1.6" marker-end="url(#arrow-GR)" stroke-linejoin="round"/>
+    <text x="730" y="580" font-size="9.5" fill="#9AA7BD">内存</text>
+
+    <text x="735" y="688" text-anchor="middle" font-size="10.5" font-style="italic" fill="#8294AB">CanalServerWithEmbedded 内嵌服务 · 统一管理 instance 生命周期</text>
+  </g>
+
+  <!-- ============ Client ============ -->
+  <g id="client">
+    <rect x="350" y="780" width="770" height="210" rx="14" fill="url(#clientGrad)" stroke="#52C41A" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <text x="365" y="804" font-size="16" font-weight="700" fill="#2E7D18">Client 客户端（canal client / client-adapter）</text>
+    <text x="365" y="821" font-size="11" fill="#5A6B82">消费 binlog 变更 · 同步至下游存储</text>
+
+    <rect x="375" y="825" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#1890FF" stroke-width="1.4"/>
+    <text x="550" y="849" text-anchor="middle" font-size="13" font-weight="600" fill="#0B5FAE">SimpleCanalConnector</text>
+    <text x="550" y="869" text-anchor="middle" font-size="10.5" fill="#5A6B82">直连 Server :11111 · Handshake→Auth→Sub→Get→Ack</text>
+
+    <rect x="745" y="825" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#9CCE8E" stroke-width="1.1"/>
+    <text x="920" y="849" text-anchor="middle" font-size="13" font-weight="600" fill="#1D3557">ClusterCanalConnector</text>
+    <text x="920" y="869" text-anchor="middle" font-size="10.5" fill="#5A6B82">集群 HA（ZK 选址）· 自动故障切换</text>
+
+    <rect x="375" y="905" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#9CCE8E" stroke-width="1.1"/>
+    <text x="550" y="929" text-anchor="middle" font-size="13" font-weight="600" fill="#1D3557">client-adapter</text>
+    <text x="550" y="949" text-anchor="middle" font-size="10.5" fill="#5A6B82">logger/rdb/hbase/es… → 下游存储</text>
+
+    <rect x="745" y="905" width="350" height="68" rx="9" fill="#FFFFFF" stroke="#13A8A8" stroke-width="1.4"/>
+    <text x="920" y="929" text-anchor="middle" font-size="13" font-weight="600" fill="#0E8077">MQ Connectors</text>
+    <text x="920" y="949" text-anchor="middle" font-size="10.5" fill="#5A6B82">Kafka / RocketMQ / RabbitMQ / Pulsar</text>
+  </g>
+
+  <!-- ============ MySQL ============ -->
+  <g id="mysql">
+    <rect x="70" y="480" width="240" height="120" rx="12" fill="url(#mysqlGrad)" stroke="#FA8C16" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="190" y="515" text-anchor="middle" font-size="15" font-weight="700" fill="#B5651D">MySQL 数据源</text>
+    <text x="190" y="540" text-anchor="middle" font-size="11.5" fill="#7A5230">binlog 事务日志</text>
+    <text x="190" y="558" text-anchor="middle" font-size="10.5" fill="#9A7B52">server.id · binlog-format</text>
+  </g>
+
+  <!-- ============ ZooKeeper ============ -->
+  <g id="zk">
+    <rect x="70" y="640" width="240" height="110" rx="12" fill="url(#zkGrad)" stroke="#722ED1" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="190" y="672" text-anchor="middle" font-size="15" font-weight="700" fill="#5B2BB0">ZooKeeper</text>
+    <text x="190" y="693" text-anchor="middle" font-size="11" fill="#5A4080">集群协调 / HA 主备切换</text>
+    <text x="190" y="711" text-anchor="middle" font-size="10" fill="#7A6A99">ServerRunningMonitor / ClientRunningMonitor</text>
+  </g>
+
+  <!-- ============ MQ Broker ============ -->
+  <g id="mq">
+    <rect x="1170" y="780" width="280" height="150" rx="12" fill="url(#mqGrad)" stroke="#13A8A8" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="1310" y="812" text-anchor="middle" font-size="15" font-weight="700" fill="#0E8077">MQ Broker</text>
+    <text x="1310" y="833" text-anchor="middle" font-size="11.5" fill="#2E6B66">Kafka / RocketMQ</text>
+    <text x="1310" y="851" text-anchor="middle" font-size="11.5" fill="#2E6B66">RabbitMQ / Pulsar</text>
+    <text x="1310" y="872" text-anchor="middle" font-size="10" fill="#5A8A85">（serverMode = mq 时启用）</text>
+  </g>
+
+  <!-- ============ 通信通道箭头 ============ -->
+  <!-- ① HTTP 配置轮询：Server -> Admin -->
+  <path d="M550,410 L550,278" fill="none" stroke="#722ED1" stroke-width="2.4" marker-end="url(#arrow-A)" stroke-linejoin="round"/>
+  <rect x="558" y="328" width="118" height="34" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#D9C8F2" stroke-width="0.8"/>
+  <text x="617" y="344" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B2BB0">① 配置轮询 HTTP</text>
+  <text x="617" y="358" text-anchor="middle" font-size="9.5" fill="#7A5C9E">Server 每5s 拉取 · md5 增量</text>
+
+  <!-- ② 管理控制：Admin -> Server -->
+  <path d="M920,278 L920,410" fill="none" stroke="#FA541C" stroke-width="2.4" marker-end="url(#arrow-B)" stroke-linejoin="round"/>
+  <rect x="800" y="328" width="112" height="34" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#F2C9B8" stroke-width="0.8"/>
+  <text x="856" y="344" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C53D11">② 管理控制 TCP</text>
+  <text x="856" y="358" text-anchor="middle" font-size="9.5" fill="#A85A33">:11110 · start/stop/log</text>
+
+  <!-- ③ 数据通道：Client <-> Server -->
+  <path d="M550,663 L550,825" fill="none" stroke="#1890FF" stroke-width="2.4" marker-start="url(#arrow-C)" marker-end="url(#arrow-C)" stroke-linejoin="round"/>
+  <rect x="558" y="728" width="120" height="34" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#B8D6F2" stroke-width="0.8"/>
+  <text x="618" y="744" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B5FAE">③ 数据通道 TCP</text>
+  <text x="618" y="758" text-anchor="middle" font-size="9.5" fill="#3D6E96">:11111 · protobuf</text>
+
+  <!-- ④ MQ 模式：Server -> MQ -> Client -->
+  <path d="M1095,629 L1135,629 L1135,855 L1170,855" fill="none" stroke="#13A8A8" stroke-width="2.4" marker-end="url(#arrow-D)" stroke-linejoin="round"/>
+  <path d="M1170,905 L1135,905 L1135,945 L1095,945" fill="none" stroke="#13A8A8" stroke-width="2.4" marker-end="url(#arrow-D)" stroke-linejoin="round"/>
+  <rect x="1141" y="690" width="96" height="30" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#BFE6E0" stroke-width="0.8"/>
+  <text x="1189" y="706" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0E8077">④ 投递 produce</text>
+  <text x="1189" y="717" text-anchor="middle" font-size="9.5" fill="#3D7A75">→ MQ Broker</text>
+  <rect x="1141" y="906" width="96" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#BFE6E0" stroke-width="0.8"/>
+  <text x="1189" y="924" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0E8077">④ 消费 consume</text>
+
+  <!-- ⑤ binlog dump：MySQL -> Server -->
+  <path d="M310,535 L485,535" fill="none" stroke="#FA8C16" stroke-width="2.4" marker-end="url(#arrow-E)" stroke-linejoin="round"/>
+  <rect x="333" y="505" width="120" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#F2D8B8" stroke-width="0.8"/>
+  <text x="393" y="521" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B5651D">⑤ binlog dump</text>
+
+  <!-- ⑥ ZK 协调：Server/Client <-> ZK -->
+  <path d="M310,690 L350,690" fill="none" stroke="#52C41A" stroke-width="2.2" marker-start="url(#arrow-F)" marker-end="url(#arrow-F)"/>
+  <path d="M310,720 L332,720 L332,845 L350,845" fill="none" stroke="#52C41A" stroke-width="2.2" marker-start="url(#arrow-F)" marker-end="url(#arrow-F)" stroke-linejoin="round"/>
+  <rect x="118" y="758" width="146" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#C2E6A8" stroke-width="0.8"/>
+  <text x="191" y="776" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2E7D18">⑥ ZK 协调 / HA 主备</text>
+
+  <!-- ============ Legend ============ -->
+  <g id="legend">
+    <rect x="70" y="1008" width="1380" height="96" rx="10" fill="#FFFFFF" fill-opacity="0.7" stroke="#C8D6EA" stroke-width="1"/>
+    <text x="86" y="1030" font-size="13" font-weight="700" fill="#0B3D78">通信通道说明</text>
+    <line x1="700" y1="1018" x2="700" y2="1098" stroke="#DDE6F2" stroke-width="1"/>
+    <!-- col1 -->
+    <line x1="90" y1="1048" x2="120" y2="1048" stroke="#722ED1" stroke-width="2.6" marker-end="url(#arrow-A)"/>
+    <text x="128" y="1052" font-size="11" fill="#2C3E50">① 配置轮询：Server → Admin（HTTP /api/v1/config/*_polling，md5 增量拉取）</text>
+    <line x1="90" y1="1070" x2="120" y2="1070" stroke="#FA541C" stroke-width="2.6" marker-end="url(#arrow-B)"/>
+    <text x="128" y="1074" font-size="11" fill="#2C3E50">② 管理控制：Admin → Server（Netty TCP :11110，控制 server/instance/日志）</text>
+    <line x1="90" y1="1092" x2="120" y2="1092" stroke="#1890FF" stroke-width="2.6" marker-end="url(#arrow-C)"/>
+    <text x="128" y="1096" font-size="11" fill="#2C3E50">③ 数据通道：Client ↔ Server（Netty TCP :11111，protobuf：sub/get/ack/rollback）</text>
+    <!-- col2 -->
+    <line x1="720" y1="1048" x2="750" y2="1048" stroke="#13A8A8" stroke-width="2.6" marker-end="url(#arrow-D)"/>
+    <text x="758" y="1052" font-size="11" fill="#2C3E50">④ MQ 模式：Server → MQ Broker → Client（Kafka/RocketMQ/RabbitMQ/Pulsar）</text>
+    <line x1="720" y1="1070" x2="750" y2="1070" stroke="#FA8C16" stroke-width="2.6" marker-end="url(#arrow-E)"/>
+    <text x="758" y="1074" font-size="11" fill="#2C3E50">⑤ Binlog 采集：MySQL → Server（Parser 伪装 slave dump binlog）</text>
+    <line x1="720" y1="1092" x2="750" y2="1092" stroke="#52C41A" stroke-width="2.6" marker-end="url(#arrow-F)"/>
+    <text x="758" y="1096" font-size="11" fill="#2C3E50">⑥ 集群协调：Server/Client ↔ ZooKeeper（HA 主备切换、运行节点选举）</text>
+  </g>
+</svg>
