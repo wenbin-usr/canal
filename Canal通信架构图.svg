@@ -63,7 +63,7 @@
 
   <!-- ============ Canal Admin 控制台 ============ -->
   <g id="admin">
-    <rect x="350" y="82" width="770" height="200" rx="14" fill="url(#adminGrad)" stroke="#1890FF" stroke-width="1.6" filter="url(#cardShadow)"/>
+    <rect x="350" y="82" width="770" height="210" rx="14" fill="url(#adminGrad)" stroke="#1890FF" stroke-width="1.6" filter="url(#cardShadow)"/>
     <text x="365" y="106" font-size="16" font-weight="700" fill="#0B5FAE">Canal Admin 控制台（admin-web · Spring Boot · REST :8089）</text>
     <text x="365" y="123" font-size="11" fill="#5A6B82">配置管理 · 集群/节点/实例 · 用户认证（scramble411）</text>
     <!-- cards -->
@@ -190,9 +190,9 @@
   <!-- ============ 通信通道箭头 ============ -->
   <!-- ① HTTP 配置轮询：Server -> Admin -->
   <path d="M550,410 L550,278" fill="none" stroke="#722ED1" stroke-width="2.4" marker-end="url(#arrow-A)" stroke-linejoin="round"/>
-  <rect x="558" y="328" width="118" height="34" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#D9C8F2" stroke-width="0.8"/>
-  <text x="617" y="344" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B2BB0">① 配置轮询 HTTP</text>
-  <text x="617" y="358" text-anchor="middle" font-size="9.5" fill="#7A5C9E">Server 每5s 拉取 · md5 增量</text>
+  <rect x="558" y="308" width="138" height="34" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#D9C8F2" stroke-width="0.8"/>
+  <text x="624" y="324" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B2BB0">① 配置轮询 HTTP</text>
+  <text x="624" y="338" text-anchor="middle" font-size="9.5" fill="#7A5C9E">Server 每5s 拉取 · md5 增量</text>
 
   <!-- ② 管理控制：Admin -> Server -->
   <path d="M920,278 L920,410" fill="none" stroke="#FA541C" stroke-width="2.4" marker-end="url(#arrow-B)" stroke-linejoin="round"/>
