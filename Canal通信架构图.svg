@@ -91,7 +91,7 @@
     <text x="365" y="401" font-size="11" fill="#5A6B82">serverMode = tcp | kafka | rocketmq | rabbitmq | pulsar     ·     metrics :11112</text>
 
     <!-- pipeline label -->
-    <text x="365" y="426" font-size="11.5" font-weight="600" fill="#0B3D78">binlog 解析管线</text>
+    <text x="395" y="496" font-size="11.5" font-weight="600" fill="#0B3D78">binlog 解析管线</text>
     <!-- Parser -->
     <rect x="485" y="495" width="140" height="80" rx="9" fill="#FFFFFF" stroke="#8FB3D9" stroke-width="1.1"/>
     <text x="555" y="520" text-anchor="middle" font-size="13" font-weight="600" fill="#1D3557">Parser</text>
@@ -196,9 +196,9 @@
 
   <!-- ② 管理控制：Admin -> Server -->
   <path d="M920,278 L920,410" fill="none" stroke="#FA541C" stroke-width="2.4" marker-end="url(#arrow-B)" stroke-linejoin="round"/>
-  <rect x="800" y="328" width="112" height="34" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#F2C9B8" stroke-width="0.8"/>
-  <text x="856" y="344" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C53D11">② 管理控制 TCP</text>
-  <text x="856" y="358" text-anchor="middle" font-size="9.5" fill="#A85A33">:11110 · start/stop/log</text>
+  <rect x="800" y="310" width="112" height="34" rx="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#F2C9B8" stroke-width="0.8"/>
+  <text x="856" y="326" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C53D11">② 管理控制 TCP</text>
+  <text x="856" y="340" text-anchor="middle" font-size="9.5" fill="#A85A33">:11110 · start/stop/log</text>
 
   <!-- ③ 数据通道：Client <-> Server -->
   <path d="M550,663 L550,825" fill="none" stroke="#1890FF" stroke-width="2.4" marker-start="url(#arrow-C)" marker-end="url(#arrow-C)" stroke-linejoin="round"/>
