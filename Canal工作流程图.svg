@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1025" viewBox="0 0 1760 1025" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif">
+  <defs>
+    <!-- 背景渐变 -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7FAFC"/>
+      <stop offset="100%" stop-color="#EEF2F8"/>
+    </linearGradient>
+    <!-- 标题渐变 -->
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B4F8B"/>
+      <stop offset="55%" stop-color="#1890FF"/>
+      <stop offset="100%" stop-color="#13C2C2"/>
+    </linearGradient>
+    <!-- 各阶段卡片渐变 -->
+    <linearGradient id="mysqlGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFBF0"/><stop offset="100%" stop-color="#FFE7BA"/></linearGradient>
+    <linearGradient id="driverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF5FA"/><stop offset="100%" stop-color="#FFD6E7"/></linearGradient>
+    <linearGradient id="parserGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F0F8FF"/><stop offset="100%" stop-color="#BAE0FF"/></linearGradient>
+    <linearGradient id="sinkGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6FFFB"/><stop offset="100%" stop-color="#B5F5EC"/></linearGradient>
+    <linearGradient id="storeGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F6FFED"/><stop offset="100%" stop-color="#D9F7BE"/></linearGradient>
+    <linearGradient id="serverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F0F5FF"/><stop offset="100%" stop-color="#D6E4FF"/></linearGradient>
+    <linearGradient id="consumerGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F9F0FF"/><stop offset="100%" stop-color="#EFDBFF"/></linearGradient>
+    <!-- 阴影 -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1A2B4A" flood-opacity="0.10"/>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1A2B4A" flood-opacity="0.08"/>
+    </filter>
+    <!-- 箭头 -->
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,5 L0,10 Z" fill="#9AA8C0"/>
+    </marker>
+    <marker id="arrowSm" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L6,4 L0,8 Z" fill="#B5C0D4"/>
+    </marker>
+  </defs>
+
+  <!-- ============ 背景 ============ -->
+  <rect x="0" y="0" width="1760" height="1025" fill="url(#bgGrad)"/>
+
+  <!-- ============ 标题 ============ -->
+  <text x="40" y="52" font-size="30" font-weight="700" fill="#1A2B4A">Canal 工作流程图</text>
+  <text x="40" y="78" font-size="14" fill="#6A7A93">MySQL Binlog 增量订阅与消费全链路 · 伪装 slave 拉取 binlog → 解析 → 存储 → 投递消费</text>
+  <rect x="40" y="90" width="1684" height="3" rx="1.5" fill="url(#titleGrad)"/>
+
+  <!-- 右上角版本标签 -->
+  <rect x="1560" y="34" width="168" height="30" rx="15" fill="#FFFFFF" stroke="#DCE3EE"/>
+  <circle cx="1582" cy="49" r="4.5" fill="#52C41A"/>
+  <text x="1592" y="53" font-size="12" fill="#4A5A75">canal 1.1.9-SNAPSHOT</text>
+
+  <!-- ============ 主流水线 7 阶段 ============ -->
+  <!-- 卡片：x 起点 36,284,532,780,1028,1276,1524 ; 宽200 高135 顶150 -->
+  <!-- ① MySQL -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="150" width="200" height="135" rx="14" fill="url(#mysqlGrad)" stroke="#FA8C16" stroke-width="1.2"/>
+    <rect x="52" y="166" width="30" height="30" rx="8" fill="#FA8C16"/>
+    <text x="67" y="187" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="92" y="182" font-size="17" font-weight="700" fill="#1A2B4A">MySQL Master</text>
+    <text x="92" y="202" font-size="12" fill="#B5700F">数据源 · binlog</text>
+    <line x1="52" y1="218" x2="220" y2="218" stroke="#F0D9A8" stroke-width="1"/>
+    <text x="136" y="245" font-size="11" fill="#7A5A2A" text-anchor="middle">binary log 增量日志</text>
+    <text x="136" y="263" font-size="10" fill="#A98C56" text-anchor="middle">SHOW MASTER STATUS</text>
+  </g>
+  <!-- ② driver -->
+  <g filter="url(#shadow)">
+    <rect x="284" y="150" width="200" height="135" rx="14" fill="url(#driverGrad)" stroke="#EB2F96" stroke-width="1.2"/>
+    <rect x="300" y="166" width="30" height="30" rx="8" fill="#EB2F96"/>
+    <text x="315" y="187" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="340" y="182" font-size="17" font-weight="700" fill="#1A2B4A">driver</text>
+    <text x="340" y="202" font-size="12" fill="#B33A78">MySQL 协议层</text>
+    <line x1="300" y1="218" x2="468" y2="218" stroke="#F3C3DA" stroke-width="1"/>
+    <text x="384" y="245" font-size="11" fill="#7A3A60" text-anchor="middle">握手 / 认证 / dump</text>
+    <text x="384" y="263" font-size="10" fill="#A86E92" text-anchor="middle">MysqlConnector · PacketManager</text>
+  </g>
+  <!-- ③ parse -->
+  <g filter="url(#shadow)">
+    <rect x="532" y="150" width="200" height="135" rx="14" fill="url(#parserGrad)" stroke="#1890FF" stroke-width="1.2"/>
+    <rect x="548" y="166" width="30" height="30" rx="8" fill="#1890FF"/>
+    <text x="563" y="187" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="588" y="182" font-size="17" font-weight="700" fill="#1A2B4A">parse</text>
+    <text x="588" y="202" font-size="12" fill="#1270B5">Binlog 解析</text>
+    <line x1="548" y1="218" x2="716" y2="218" stroke="#BFE0FF" stroke-width="1"/>
+    <text x="632" y="245" font-size="11" fill="#2A5A85" text-anchor="middle">LogEvent → Entry</text>
+    <text x="632" y="263" font-size="10" fill="#6A8AB0" text-anchor="middle">MysqlEventParser · TSDB</text>
+  </g>
+  <!-- ④ sink -->
+  <g filter="url(#shadow)">
+    <rect x="780" y="150" width="200" height="135" rx="14" fill="url(#sinkGrad)" stroke="#13C2C2" stroke-width="1.2"/>
+    <rect x="796" y="166" width="30" height="30" rx="8" fill="#13C2C2"/>
+    <text x="811" y="187" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="836" y="182" font-size="17" font-weight="700" fill="#1A2B4A">sink</text>
+    <text x="836" y="202" font-size="12" fill="#0E8C8C">事务下沉</text>
+    <line x1="796" y1="218" x2="964" y2="218" stroke="#A8E6E0" stroke-width="1"/>
+    <text x="880" y="245" font-size="11" fill="#2A6A6A" text-anchor="middle">事务聚合 + 反压</text>
+    <text x="880" y="263" font-size="10" fill="#6AA8A4" text-anchor="middle">EntryEventSink</text>
+  </g>
+  <!-- ⑤ store -->
+  <g filter="url(#shadow)">
+    <rect x="1028" y="150" width="200" height="135" rx="14" fill="url(#storeGrad)" stroke="#52C41A" stroke-width="1.2"/>
+    <rect x="1044" y="166" width="30" height="30" rx="8" fill="#52C41A"/>
+    <text x="1059" y="187" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="1084" y="182" font-size="17" font-weight="700" fill="#1A2B4A">store</text>
+    <text x="1084" y="202" font-size="12" fill="#3D8B14">环形缓冲区</text>
+    <line x1="1044" y1="218" x2="1212" y2="218" stroke="#BFE6A0" stroke-width="1"/>
+    <text x="1128" y="245" font-size="11" fill="#3A6A22" text-anchor="middle">put / get / ack</text>
+    <text x="1128" y="263" font-size="10" fill="#7AA85E" text-anchor="middle">MemoryEventStoreWithBuffer</text>
+  </g>
+  <!-- ⑥ server -->
+  <g filter="url(#shadow)">
+    <rect x="1276" y="150" width="200" height="135" rx="14" fill="url(#serverGrad)" stroke="#2F54EB" stroke-width="1.2"/>
+    <rect x="1292" y="166" width="30" height="30" rx="8" fill="#2F54EB"/>
+    <text x="1307" y="187" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+    <text x="1332" y="182" font-size="17" font-weight="700" fill="#1A2B4A">server</text>
+    <text x="1332" y="202" font-size="12" fill="#2240B5">Netty 服务端</text>
+    <line x1="1292" y1="218" x2="1460" y2="218" stroke="#C2D0F5" stroke-width="1"/>
+    <text x="1376" y="245" font-size="11" fill="#2A3E7A" text-anchor="middle">订阅 / 拉取 / 确认</text>
+    <text x="1376" y="263" font-size="10" fill="#6A7EB0" text-anchor="middle">SessionHandler · :11111</text>
+  </g>
+  <!-- ⑦ 消费端 -->
+  <g filter="url(#shadow)">
+    <rect x="1524" y="150" width="200" height="135" rx="14" fill="url(#consumerGrad)" stroke="#722ED1" stroke-width="1.2"/>
+    <rect x="1540" y="166" width="30" height="30" rx="8" fill="#722ED1"/>
+    <text x="1555" y="187" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+    <text x="1580" y="182" font-size="17" font-weight="700" fill="#1A2B4A">消费端</text>
+    <text x="1580" y="202" font-size="12" fill="#5C22A8">Client / MQ / Adapter</text>
+    <line x1="1540" y1="218" x2="1708" y2="218" stroke="#D9C2F0" stroke-width="1"/>
+    <text x="1624" y="245" font-size="11" fill="#4A2A6A" text-anchor="middle">ES · RDB · HBase · Kudu</text>
+    <text x="1624" y="263" font-size="10" fill="#8A6AB0" text-anchor="middle">异构目标落地</text>
+  </g>
+
+  <!-- 阶段间箭头 + 数据流标签 -->
+  <!-- 1→2 -->
+  <line x1="236" y1="217" x2="278" y2="217" stroke="#9AA8C0" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="257" y="200" font-size="11" font-style="italic" fill="#8A99B5" text-anchor="middle">binlog</text>
+  <!-- 2→3 -->
+  <line x1="484" y1="217" x2="526" y2="217" stroke="#9AA8C0" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="507" y="200" font-size="11" font-style="italic" fill="#8A99B5" text-anchor="middle">event 流</text>
+  <!-- 3→4 -->
+  <line x1="732" y1="217" x2="774" y2="217" stroke="#9AA8C0" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="753" y="200" font-size="11" font-style="italic" fill="#8A99B5" text-anchor="middle">Entry</text>
+  <!-- 4→5 -->
+  <line x1="980" y1="217" x2="1022" y2="217" stroke="#9AA8C0" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1001" y="200" font-size="11" font-style="italic" fill="#8A99B5" text-anchor="middle">事务批</text>
+  <!-- 5→6 -->
+  <line x1="1228" y1="217" x2="1270" y2="217" stroke="#9AA8C0" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1249" y="200" font-size="11" font-style="italic" fill="#8A99B5" text-anchor="middle">Message</text>
+  <!-- 6→7 -->
+  <line x1="1476" y1="217" x2="1518" y2="217" stroke="#9AA8C0" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1497" y="200" font-size="11" font-style="italic" fill="#8A99B5" text-anchor="middle">投递</text>
+
+  <!-- ============ 详细面板 1 · 解析链路 ============ -->
+  <g filter="url(#softShadow)">
+    <rect x="36" y="305" width="540" height="540" rx="16" fill="#FFFFFF" stroke="#E6EBF2" stroke-width="1"/>
+  </g>
+  <rect x="52" y="322" width="6" height="20" rx="3" fill="#1890FF"/>
+  <text x="68" y="339" font-size="15" font-weight="700" fill="#1A2B4A">解析链路</text>
+  <text x="560" y="339" font-size="12" fill="#8A99B5" text-anchor="end">driver → parse → filter → sink</text>
+  <line x1="52" y1="352" x2="560" y2="352" stroke="#EEF2F7" stroke-width="1"/>
+
+  <!-- 时间轴引导线 -->
+  <line x1="66" y1="385" x2="66" y2="754" stroke="#D8E0EC" stroke-width="2"/>
+
+  <!-- 行 1 driver pink -->
+  <circle cx="66" cy="385" r="12" fill="#EB2F96" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="66" y="390" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <rect x="88" y="363" width="468" height="44" rx="8" fill="#FAF8FC" stroke="#F1ECF2"/>
+  <text x="102" y="381" font-size="12.5" font-weight="600" fill="#1A2B4A">TCP 连接 + 握手认证</text>
+  <text x="102" y="397" font-size="10.5" fill="#6A7A93">HandshakeInitializationPacket → ClientAuthenticationPacket</text>
+  <!-- 行 2 -->
+  <circle cx="66" cy="437" r="12" fill="#EB2F96" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="66" y="442" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <rect x="88" y="415" width="468" height="44" rx="8" fill="#FAF8FC" stroke="#F1ECF2"/>
+  <text x="102" y="433" font-size="12.5" font-weight="600" fill="#1A2B4A">COM_REGISTER_SLAVE</text>
+  <text x="102" y="449" font-size="10.5" fill="#6A7A93">伪装 slave，注册身份（server_id / host / port）</text>
+  <!-- 行 3 -->
+  <circle cx="66" cy="489" r="12" fill="#EB2F96" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="66" y="494" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <rect x="88" y="467" width="468" height="44" rx="8" fill="#FAF8FC" stroke="#F1ECF2"/>
+  <text x="102" y="485" font-size="12.5" font-weight="600" fill="#1A2B4A">COM_BINLOG_DUMP [ _GTID ]</text>
+  <text x="102" y="501" font-size="10.5" fill="#6A7A93">按 binlog 位点 / GTID 发起订阅请求</text>
+  <!-- 行 4 parse blue -->
+  <circle cx="66" cy="541" r="12" fill="#1890FF" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="66" y="546" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <rect x="88" y="519" width="468" height="44" rx="8" fill="#F6FAFF" stroke="#E6EEF6"/>
+  <text x="102" y="537" font-size="12.5" font-weight="600" fill="#1A2B4A">DirectLogFetcher</text>
+  <text x="102" y="553" font-size="10.5" fill="#6A7A93">持续从网络流读取 binlog 字节</text>
+  <!-- 行 5 -->
+  <circle cx="66" cy="593" r="12" fill="#1890FF" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="66" y="598" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <rect x="88" y="571" width="468" height="44" rx="8" fill="#F6FAFF" stroke="#E6EEF6"/>
+  <text x="102" y="589" font-size="12.5" font-weight="600" fill="#1A2B4A">LogDecoder.decode</text>
+  <text x="102" y="605" font-size="10.5" fill="#6A7A93">解码 LogEvent：TABLE_MAP / ROWS / QUERY / XID …</text>
+  <!-- 行 6 -->
+  <circle cx="66" cy="645" r="12" fill="#1890FF" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="66" y="650" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <rect x="88" y="623" width="468" height="44" rx="8" fill="#F6FAFF" stroke="#E6EEF6"/>
+  <text x="102" y="641" font-size="12.5" font-weight="600" fill="#1A2B4A">TableMetaTSDB</text>
+  <text x="102" y="657" font-size="10.5" fill="#6A7A93">DDL 版本化表结构，按 executeTime 取对应版本解析行数据</text>
+  <!-- 行 7 -->
+  <circle cx="66" cy="697" r="12" fill="#1890FF" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="66" y="702" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <rect x="88" y="675" width="468" height="44" rx="8" fill="#F6FAFF" stroke="#E6EEF6"/>
+  <text x="102" y="693" font-size="12.5" font-weight="600" fill="#1A2B4A">构建 Canal Entry</text>
+  <text x="102" y="709" font-size="10.5" fill="#6A7A93">Entry / Header / RowChange / RowData / Column</text>
+  <!-- 行 8 filter purple -->
+  <circle cx="66" cy="749" r="12" fill="#722ED1" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="66" y="754" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+  <rect x="88" y="727" width="468" height="44" rx="8" fill="#FAF8FE" stroke="#F0EAF6"/>
+  <text x="102" y="745" font-size="12.5" font-weight="600" fill="#1A2B4A">CanalEventFilter</text>
+  <text x="102" y="761" font-size="10.5" fill="#6A7A93">Aviator 正则预编译过滤 库.表 → sink.sink()</text>
+  <!-- 输出箭头 -->
+  <path d="M322,771 L322,790" stroke="#B5C0D4" stroke-width="1.5" marker-end="url(#arrowSm)"/>
+  <text x="322" y="808" font-size="11" font-style="italic" fill="#7A8AA3" text-anchor="middle">→ Entry 交付 sink</text>
+
+  <!-- ============ 详细面板 2 · 存储引擎 ============ -->
+  <g filter="url(#softShadow)">
+    <rect x="610" y="305" width="540" height="540" rx="16" fill="#FFFFFF" stroke="#E6EBF2" stroke-width="1"/>
+  </g>
+  <rect x="626" y="322" width="6" height="20" rx="3" fill="#52C41A"/>
+  <text x="642" y="339" font-size="15" font-weight="700" fill="#1A2B4A">存储引擎</text>
+  <text x="1134" y="339" font-size="12" fill="#8A99B5" text-anchor="end">sink 反压 + RingBuffer</text>
+  <line x1="626" y1="352" x2="1134" y2="352" stroke="#EEF2F7" stroke-width="1"/>
+
+  <!-- sink 说明 -->
+  <rect x="630" y="362" width="500" height="66" rx="8" fill="#F6FFF0" stroke="#D6F0B8"/>
+  <circle cx="646" cy="381" r="3" fill="#52C41A"/>
+  <text x="656" y="385" font-size="11" fill="#3A6A22">事务聚合：缓冲至 TRANSACTIONEND / DDL 边界，整批提交至 store</text>
+  <circle cx="646" cy="406" r="3" fill="#52C41A"/>
+  <text x="656" y="410" font-size="11" fill="#3A6A22">反压 applyWait：≤3 次 yield()，超过则 parkNanos() 随次数线性增长</text>
+
+  <!-- RingBuffer 标题 -->
+  <text x="630" y="452" font-size="12.5" font-weight="700" fill="#1A2B4A">MemoryEventStoreWithBuffer（借鉴 Disruptor）</text>
+  <text x="1134" y="452" font-size="10.5" fill="#8A99B5" text-anchor="end">entries[ ] · AtomicLong</text>
+
+  <!-- 区域括号 + 标签 -->
+  <path d="M636,485 L636,480 L841,480 L841,485" stroke="#52C41A" stroke-width="1.2" fill="none"/>
+  <text x="738" y="470" font-size="9.5" font-weight="700" fill="#3D8B14" text-anchor="middle">已 ACK · 可覆盖</text>
+  <path d="M841,485 L841,480 L964,480 L964,485" stroke="#FAAD14" stroke-width="1.2" fill="none"/>
+  <text x="902" y="470" font-size="9.5" font-weight="700" fill="#B5700F" text-anchor="middle">已 GET · 待确认</text>
+  <path d="M964,485 L964,480 L1128,480 L1128,485" stroke="#1890FF" stroke-width="1.2" fill="none"/>
+  <text x="1046" y="470" font-size="9.5" font-weight="700" fill="#1270B5" text-anchor="middle">未读</text>
+
+  <!-- 环形缓冲区单元 -->
+  <g font-size="9" fill="#5A6B85" text-anchor="middle">
+    <!-- acked 0-4 -->
+    <rect x="636" y="490" width="38" height="38" rx="4" fill="#D9F7BE" stroke="#52C41A"/><text x="655" y="514">0</text>
+    <rect x="677" y="490" width="38" height="38" rx="4" fill="#D9F7BE" stroke="#52C41A"/><text x="696" y="514">1</text>
+    <rect x="718" y="490" width="38" height="38" rx="4" fill="#D9F7BE" stroke="#52C41A"/><text x="737" y="514">2</text>
+    <rect x="759" y="490" width="38" height="38" rx="4" fill="#D9F7BE" stroke="#52C41A"/><text x="778" y="514">3</text>
+    <rect x="800" y="490" width="38" height="38" rx="4" fill="#D9F7BE" stroke="#52C41A"/><text x="819" y="514">4</text>
+    <!-- got 5-7 -->
+    <rect x="841" y="490" width="38" height="38" rx="4" fill="#FFF1B8" stroke="#FAAD14"/><text x="860" y="514">5</text>
+    <rect x="882" y="490" width="38" height="38" rx="4" fill="#FFF1B8" stroke="#FAAD14"/><text x="901" y="514">6</text>
+    <rect x="923" y="490" width="38" height="38" rx="4" fill="#FFF1B8" stroke="#FAAD14"/><text x="942" y="514">7</text>
+    <!-- unread 8-11 -->
+    <rect x="964" y="490" width="38" height="38" rx="4" fill="#BAE0FF" stroke="#1890FF"/><text x="983" y="514">8</text>
+    <rect x="1005" y="490" width="38" height="38" rx="4" fill="#BAE0FF" stroke="#1890FF"/><text x="1024" y="514">9</text>
+    <rect x="1046" y="490" width="38" height="38" rx="4" fill="#BAE0FF" stroke="#1890FF"/><text x="1065" y="514">10</text>
+    <rect x="1087" y="490" width="38" height="38" rx="4" fill="#BAE0FF" stroke="#1890FF"/><text x="1106" y="514">11</text>
+  </g>
+
+  <!-- 三序列指针 -->
+  <!-- ack at 841 -->
+  <path d="M841,530 L836,540 L846,540 Z" fill="#52C41A"/>
+  <line x1="841" y1="546" x2="841" y2="540" stroke="#52C41A" stroke-width="1.5"/>
+  <text x="841" y="554" font-size="10" font-weight="700" fill="#3D8B14" text-anchor="middle">ack</text>
+  <!-- get at 964 -->
+  <path d="M964,530 L959,540 L969,540 Z" fill="#FAAD14"/>
+  <line x1="964" y1="546" x2="964" y2="540" stroke="#FAAD14" stroke-width="1.5"/>
+  <text x="964" y="554" font-size="10" font-weight="700" fill="#B5700F" text-anchor="middle">get</text>
+  <!-- put at 1128 -->
+  <path d="M1128,530 L1123,540 L1133,540 Z" fill="#1890FF"/>
+  <line x1="1128" y1="546" x2="1128" y2="540" stroke="#1890FF" stroke-width="1.5"/>
+  <text x="1128" y="554" font-size="10" font-weight="700" fill="#1270B5" text-anchor="middle">put</text>
+
+  <!-- 三大操作卡 -->
+  <g filter="url(#softShadow)">
+    <rect x="630" y="578" width="157" height="120" rx="10" fill="#F6FFED" stroke="#B7EB8F"/>
+  </g>
+  <rect x="630" y="578" width="157" height="4" rx="2" fill="#52C41A"/>
+  <text x="708" y="606" font-size="13" font-weight="700" fill="#1A2B4A" text-anchor="middle">put 写入</text>
+  <text x="708" y="628" font-size="10" fill="#4A5A75" text-anchor="middle">doPut 写 entries[seq]</text>
+  <text x="708" y="645" font-size="10" fill="#4A5A75" text-anchor="middle">推进 putSequence</text>
+  <text x="708" y="662" font-size="10" fill="#4A5A75" text-anchor="middle">notEmpty.signal()</text>
+  <text x="708" y="684" font-size="9.5" font-style="italic" fill="#7AA85E" text-anchor="middle">生产者</text>
+
+  <g filter="url(#softShadow)">
+    <rect x="801" y="578" width="157" height="120" rx="10" fill="#E6F4FF" stroke="#91D5FF"/>
+  </g>
+  <rect x="801" y="578" width="157" height="4" rx="2" fill="#1890FF"/>
+  <text x="879" y="606" font-size="13" font-weight="700" fill="#1A2B4A" text-anchor="middle">get 批量读</text>
+  <text x="879" y="628" font-size="10" fill="#4A5A75" text-anchor="middle">读 entries[getSeq+1..end]</text>
+  <text x="879" y="645" font-size="10" fill="#4A5A75" text-anchor="middle">推进 getSequence</text>
+  <text x="879" y="662" font-size="10" fill="#4A5A75" text-anchor="middle">标记事务边界 ack 位点</text>
+  <text x="879" y="684" font-size="9.5" font-style="italic" fill="#6A8AB0" text-anchor="middle">消费者</text>
+
+  <g filter="url(#softShadow)">
+    <rect x="972" y="578" width="157" height="120" rx="10" fill="#FFFBE6" stroke="#FFE58F"/>
+  </g>
+  <rect x="972" y="578" width="157" height="4" rx="2" fill="#FAAD14"/>
+  <text x="1050" y="606" font-size="13" font-weight="700" fill="#1A2B4A" text-anchor="middle">ack 确认</text>
+  <text x="1050" y="628" font-size="10" fill="#4A5A75" text-anchor="middle">推进 ackSequence</text>
+  <text x="1050" y="645" font-size="10" fill="#4A5A75" text-anchor="middle">清理已确认数据</text>
+  <text x="1050" y="662" font-size="10" fill="#4A5A75" text-anchor="middle">notFull.signal()</text>
+  <text x="1050" y="684" font-size="9.5" font-style="italic" fill="#A98C56" text-anchor="middle">rollback → get=ack</text>
+
+  <!-- 不变量 -->
+  <rect x="630" y="718" width="500" height="30" rx="8" fill="#F2F6FC" stroke="#E0E8F2"/>
+  <text x="880" y="738" font-size="11" font-weight="600" fill="#3A4A65" text-anchor="middle">不变量：ackSequence ≤ getSequence ≤ putSequence　·　get − ack ≤ bufferSize</text>
+
+  <text x="880" y="772" font-size="10.5" fill="#8A99B5" text-anchor="middle">事务边界 ACK = ACK 整个事务　·　显式 ACK 才推进位点，未确认数据保留支持回滚</text>
+  <text x="880" y="790" font-size="10.5" fill="#8A99B5" text-anchor="middle">位运算取模 O(1)　·　bufferSize 须为 2 的幂　·　单实例可达数万 TPS</text>
+
+  <!-- ============ 详细面板 3 · 消费链路 ============ -->
+  <g filter="url(#softShadow)">
+    <rect x="1184" y="305" width="540" height="540" rx="16" fill="#FFFFFF" stroke="#E6EBF2" stroke-width="1"/>
+  </g>
+  <rect x="1200" y="322" width="6" height="20" rx="3" fill="#2F54EB"/>
+  <text x="1216" y="339" font-size="15" font-weight="700" fill="#1A2B4A">消费链路</text>
+  <text x="1708" y="339" font-size="12" fill="#8A99B5" text-anchor="end">server → client / adapter</text>
+  <line x1="1200" y1="352" x2="1708" y2="352" stroke="#EEF2F7" stroke-width="1"/>
+
+  <!-- 时间轴 -->
+  <line x1="1214" y1="385" x2="1214" y2="609" stroke="#D8E0EC" stroke-width="2"/>
+
+  <!-- 行 1 -->
+  <circle cx="1214" cy="385" r="12" fill="#2F54EB" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="1214" y="390" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <rect x="1236" y="363" width="468" height="44" rx="8" fill="#F6F8FF" stroke="#E6ECF6"/>
+  <text x="1250" y="381" font-size="12.5" font-weight="600" fill="#1A2B4A">Netty Server :11111</text>
+  <text x="1250" y="397" font-size="10.5" fill="#6A7A93">SessionHandler · FixedHeaderFrameDecoder 协议解码</text>
+  <!-- 行 2 -->
+  <circle cx="1214" cy="441" r="12" fill="#2F54EB" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="1214" y="446" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <rect x="1236" y="419" width="468" height="44" rx="8" fill="#F6F8FF" stroke="#E6ECF6"/>
+  <text x="1250" y="437" font-size="12.5" font-weight="600" fill="#1A2B4A">握手认证 + 订阅</text>
+  <text x="1250" y="453" font-size="10.5" fill="#6A7A93">HANDSHAKE / CLIENTAUTH / SUBSCRIPTION（destination + filter）</text>
+  <!-- 行 3 -->
+  <circle cx="1214" cy="497" r="12" fill="#2F54EB" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="1214" y="502" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <rect x="1236" y="475" width="468" height="44" rx="8" fill="#F6F8FF" stroke="#E6ECF6"/>
+  <text x="1250" y="493" font-size="12.5" font-weight="600" fill="#1A2B4A">GET → MESSAGES</text>
+  <text x="1250" y="509" font-size="10.5" fill="#6A7A93">批量拉取 Entry，返回 Message{ batchId, entries }</text>
+  <!-- 行 4 -->
+  <circle cx="1214" cy="553" r="12" fill="#2F54EB" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="1214" y="558" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <rect x="1236" y="531" width="468" height="44" rx="8" fill="#F6F8FF" stroke="#E6ECF6"/>
+  <text x="1250" y="549" font-size="12.5" font-weight="600" fill="#1A2B4A">CLIENTACK / ROLLBACK</text>
+  <text x="1250" y="565" font-size="10.5" fill="#6A7A93">成功 ACK 推进位点 / 失败 ROLLBACK 回退 getSequence</text>
+  <!-- 行 5 -->
+  <circle cx="1214" cy="609" r="12" fill="#2F54EB" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="1214" y="614" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <rect x="1236" y="587" width="468" height="44" rx="8" fill="#F6F8FF" stroke="#E6ECF6"/>
+  <text x="1250" y="605" font-size="12.5" font-weight="600" fill="#1A2B4A">循环消费</text>
+  <text x="1250" y="621" font-size="10.5" fill="#6A7A93">业务处理 → 成功 ack / 失败 rollback，持续拉取</text>
+
+  <!-- 投递模式小标题 -->
+  <text x="1204" y="652" font-size="12" font-weight="700" fill="#1A2B4A">投递模式</text>
+  <line x1="1260" y1="648" x2="1708" y2="648" stroke="#EEF2F7" stroke-width="1"/>
+
+  <!-- 3 张投递卡 -->
+  <g filter="url(#softShadow)">
+    <rect x="1204" y="662" width="158" height="98" rx="10" fill="#F0F8FF" stroke="#BAE0FF"/>
+  </g>
+  <rect x="1204" y="662" width="158" height="4" rx="2" fill="#1890FF"/>
+  <text x="1283" y="688" font-size="12.5" font-weight="700" fill="#1A2B4A" text-anchor="middle">直连 Client</text>
+  <text x="1283" y="710" font-size="10" fill="#6A7A93" text-anchor="middle">Java SDK</text>
+  <text x="1283" y="725" font-size="10" fill="#6A7A93" text-anchor="middle">Go · Python · .NET</text>
+  <text x="1283" y="744" font-size="9.5" font-style="italic" fill="#6A8AB0" text-anchor="middle">CanalConnector</text>
+
+  <g filter="url(#softShadow)">
+    <rect x="1374" y="662" width="158" height="98" rx="10" fill="#F9F0FF" stroke="#D3ADF7"/>
+  </g>
+  <rect x="1374" y="662" width="158" height="4" rx="2" fill="#722ED1"/>
+  <text x="1453" y="688" font-size="12.5" font-weight="700" fill="#1A2B4A" text-anchor="middle">MQ 投递</text>
+  <text x="1453" y="710" font-size="10" fill="#6A7A93" text-anchor="middle">Kafka · RocketMQ</text>
+  <text x="1453" y="725" font-size="10" fill="#6A7A93" text-anchor="middle">RabbitMQ · Pulsar</text>
+  <text x="1453" y="744" font-size="9.5" font-style="italic" fill="#8A6AB0" text-anchor="middle">CanalMQProducer</text>
+
+  <g filter="url(#softShadow)">
+    <rect x="1544" y="662" width="158" height="98" rx="10" fill="#E6FFFB" stroke="#87E8DE"/>
+  </g>
+  <rect x="1544" y="662" width="158" height="4" rx="2" fill="#13C2C2"/>
+  <text x="1623" y="688" font-size="12.5" font-weight="700" fill="#1A2B4A" text-anchor="middle">client-adapter</text>
+  <text x="1623" y="710" font-size="10" fill="#6A7A93" text-anchor="middle">ES · RDB</text>
+  <text x="1623" y="725" font-size="10" fill="#6A7A93" text-anchor="middle">HBase · Kudu · Phoenix</text>
+  <text x="1623" y="744" font-size="9.5" font-style="italic" fill="#6AA8A4" text-anchor="middle">OuterAdapter</text>
+
+  <!-- meta 注记 -->
+  <rect x="1204" y="778" width="500" height="44" rx="8" fill="#F2F6FC" stroke="#E0E8F2"/>
+  <circle cx="1224" cy="800" r="9" fill="#13C2C2"/>
+  <text x="1224" y="804" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+  <text x="1240" y="796" font-size="11" font-weight="600" fill="#1A2B4A">MetaManager · 持久化位点 cursor + 订阅信息</text>
+  <text x="1240" y="812" font-size="10" fill="#6A7A93">Memory / File / ZooKeeper / Mixed（内存先写 + 异步刷盘）</text>
+
+  <!-- ============ 底部关键保障条 ============ -->
+  <g filter="url(#softShadow)">
+    <rect x="36" y="865" width="1688" height="110" rx="14" fill="#FFFFFF" stroke="#E6EBF2"/>
+  </g>
+  <!-- col1 -->
+  <circle cx="63" cy="895" r="9" fill="#1890FF"/>
+  <text x="63" y="899" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="82" y="899" font-size="13.5" font-weight="700" fill="#1A2B4A">位点断点续传</text>
+  <text x="82" y="921" font-size="11" fill="#6A7A93">Position：Memory / File / ZK / Mixed</text>
+  <text x="82" y="938" font-size="11" fill="#6A7A93">重启从断点续传，不丢不重</text>
+  <line x1="455" y1="880" x2="455" y2="960" stroke="#EEF2F7"/>
+  <!-- col2 -->
+  <circle cx="486" cy="895" r="9" fill="#722ED1"/>
+  <text x="486" y="899" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="505" y="899" font-size="13.5" font-weight="700" fill="#1A2B4A">HA 主备切换</text>
+  <text x="505" y="921" font-size="11" fill="#6A7A93">ZK 临时节点 /running + Watcher</text>
+  <text x="505" y="938" font-size="11" fill="#6A7A93">毫秒级感知，共享位点续传</text>
+  <line x1="878" y1="880" x2="878" y2="960" stroke="#EEF2F7"/>
+  <!-- col3 -->
+  <circle cx="909" cy="895" r="9" fill="#FAAD14"/>
+  <text x="909" y="899" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="928" y="899" font-size="13.5" font-weight="700" fill="#1A2B4A">事务原子消费</text>
+  <text x="928" y="921" font-size="11" fill="#6A7A93">仅事务边界可 ACK</text>
+  <text x="928" y="938" font-size="11" fill="#6A7A93">TRANSACTIONEND / DDL 整批</text>
+  <line x1="1301" y1="880" x2="1301" y2="960" stroke="#EEF2F7"/>
+  <!-- col4 -->
+  <circle cx="1332" cy="895" r="9" fill="#52C41A"/>
+  <text x="1332" y="899" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="1351" y="899" font-size="13.5" font-weight="700" fill="#1A2B4A">无锁高吞吐</text>
+  <text x="1351" y="921" font-size="11" fill="#6A7A93">RingBuffer 借鉴 Disruptor</text>
+  <text x="1351" y="938" font-size="11" fill="#6A7A93">AtomicLong + 位运算 O(1)</text>
+
+  <!-- 页脚 -->
+  <text x="880" y="1003" font-size="11" fill="#9AA8C0" text-anchor="middle">基于 canal 1.1.9-SNAPSHOT 源码解析 · 核心链路：parse → sink → store → server</text>
+</svg>
